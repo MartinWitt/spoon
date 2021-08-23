@@ -80,6 +80,8 @@ import spoon.reflect.declaration.CtMethod;
 import spoon.reflect.declaration.CtModule;
 import spoon.reflect.declaration.CtPackageExport;
 import spoon.reflect.declaration.CtProvidedService;
+import spoon.reflect.declaration.CtRecord;
+import spoon.reflect.declaration.CtRecordComponent;
 import spoon.reflect.declaration.CtModuleRequirement;
 import spoon.reflect.declaration.CtPackage;
 import spoon.reflect.declaration.CtPackageDeclaration;
@@ -1041,5 +1043,28 @@ public abstract class CtScanner implements CtVisitor {
 		scan(CtRole.COMMENT, statement.getComments());
 		exit(statement);
 		}
+
+	@Override
+	public <T> void visitCtRecord(CtRecord<T> recordType) {
+		enter(recordType);
+		scan(CtRole.ANNOTATION, recordType.getAnnotations());
+		scan(CtRole.INTERFACE, recordType.getSuperInterfaces());
+		scan(CtRole.TYPE_MEMBER, recordType.getTypeMembers());
+		scan(CtRole.VALUE, recordType.getRecordComponents());
+		scan(CtRole.COMMENT, recordType.getComments());
+		exit(recordType);		
+	}
+
+	@Override
+	public <T> void visitCtRecordComponent(CtRecordComponent<T> recordType) {
+		enter(recordType);
+		scan(CtRole.ANNOTATION, recordType.getAnnotations());
+		scan(CtRole.TYPE, recordType.getType());
+		scan(CtRole.COMMENT, recordType.getComments());
+		exit(recordType);		
+	}
+
+		
+
 }
 
