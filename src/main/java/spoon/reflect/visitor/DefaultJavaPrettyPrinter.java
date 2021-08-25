@@ -713,7 +713,9 @@ public class DefaultJavaPrettyPrinter implements CtVisitor, PrettyPrinter {
 				printer.writeIdentifier(constructor.getDeclaringType().getSimpleName());
 			}
 		}
-		elementPrinterHelper.writeExecutableParameters(constructor);
+		if (!constructor.isCompactConstructor()) {
+			elementPrinterHelper.writeExecutableParameters(constructor);
+		}
 		elementPrinterHelper.writeThrowsClause(constructor);
 		printer.writeSpace();
 		scan(constructor.getBody());
@@ -2191,6 +2193,7 @@ public class DefaultJavaPrettyPrinter implements CtVisitor, PrettyPrinter {
 		context.popCurrentThis();
 		
 	}
+
 
 	@Override
 	public <T> void visitCtRecordComponent(CtRecordComponent<T> recordComponent) {
