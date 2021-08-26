@@ -622,8 +622,16 @@ public interface CoreFactory {
 	 */
 	CtTextBlock createTextBlock();
 
-	//TODO:
+	/**
+	 * Creates a record.
+	 * @return the created record.
+	 */
 	<T> CtRecord<T> createRecord();
+	/**
+	 * Creates a record component.
+	 * @param <T>  the type of the component.
+	 * @return  the created record component.
+	 */
 
 	<T> CtRecordComponent<T> createRecordComponent();
 }
