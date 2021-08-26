@@ -2191,7 +2191,7 @@ public class DefaultJavaPrettyPrinter implements CtVisitor, PrettyPrinter {
 		getPrinterHelper().adjustEndPosition(recordType);
 		printer.decTab().writeSeparator("}");
 		context.popCurrentThis();
-		
+
 	}
 
 
@@ -2202,7 +2202,7 @@ public class DefaultJavaPrettyPrinter implements CtVisitor, PrettyPrinter {
 		printer.writeSpace();
 		printer.writeIdentifier(recordComponent.getSimpleName());
 		// TODO: Auto-generated method stub
-		
+
 	}
 
 }

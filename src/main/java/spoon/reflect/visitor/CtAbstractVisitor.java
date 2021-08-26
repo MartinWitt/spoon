@@ -540,13 +540,13 @@ public abstract class CtAbstractVisitor implements CtVisitor {
 
 	@Override
 	public <T> void visitCtRecord(CtRecord<T> recordType) {
-		
+
 	}
 
 	@Override
 	public <T> void visitCtRecordComponent(CtRecordComponent<T> recordComponent) {
-		
+
 	}
 
-	
+
 }
