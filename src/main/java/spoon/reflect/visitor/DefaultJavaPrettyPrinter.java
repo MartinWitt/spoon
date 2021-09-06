@@ -636,11 +636,8 @@ public class DefaultJavaPrettyPrinter implements CtVisitor, PrettyPrinter {
 		context.pushCurrentThis(ctClass);
 		if (ctClass.getSimpleName() != null && !CtType.NAME_UNKNOWN.equals(ctClass.getSimpleName()) && !ctClass.isAnonymous()) {
 			visitCtType(ctClass);
-			if (ctClass.isLocalType()) {
-				printer.writeKeyword("class").writeSpace().writeIdentifier(ctClass.getSimpleName().replaceAll("^[0-9]*", ""));
-			} else {
-				printer.writeKeyword("class").writeSpace().writeIdentifier(ctClass.getSimpleName());
-			}
+			printer.writeKeyword("class").writeSpace()
+					.writeIdentifier(stripLeadingDigits(ctClass.getSimpleName()));
 
 			elementPrinterHelper.writeFormalTypeParameters(ctClass);
 			elementPrinterHelper.writeExtendsClause(ctClass);
@@ -708,11 +705,7 @@ public class DefaultJavaPrettyPrinter implements CtVisitor, PrettyPrinter {
 			printer.writeSpace();
 		}
 		if (constructor.getDeclaringType() != null) {
-			if (constructor.getDeclaringType().isLocalType()) {
-				printer.writeIdentifier(constructor.getDeclaringType().getSimpleName().replaceAll("^[0-9]*", ""));
-			} else {
-				printer.writeIdentifier(constructor.getDeclaringType().getSimpleName());
-			}
+			printer.writeIdentifier(stripLeadingDigits(constructor.getDeclaringType().getSimpleName()));
 		}
 		if (!constructor.isCompactConstructor()) {
 			elementPrinterHelper.writeExecutableParameters(constructor);
@@ -746,7 +739,9 @@ public class DefaultJavaPrettyPrinter implements CtVisitor, PrettyPrinter {
 	@Override
 	public <T extends Enum<?>> void visitCtEnum(CtEnum<T> ctEnum) {
 		visitCtType(ctEnum);
-		printer.writeKeyword("enum").writeSpace().writeIdentifier(ctEnum.getSimpleName());
+		printer.writeKeyword("enum").writeSpace()
+				.writeIdentifier(stripLeadingDigits(ctEnum.getSimpleName()));
+
 		elementPrinterHelper.writeImplementsClause(ctEnum);
 		context.pushCurrentThis(ctEnum);
 		printer.writeSpace().writeSeparator("{").incTab().writeln();
@@ -1294,7 +1289,8 @@ public class DefaultJavaPrettyPrinter implements CtVisitor, PrettyPrinter {
 	@Override
 	public <T> void visitCtInterface(CtInterface<T> intrface) {
 		visitCtType(intrface);
-		printer.writeKeyword("interface").writeSpace().writeIdentifier(intrface.getSimpleName());
+		printer.writeKeyword("interface").writeSpace()
+				.writeIdentifier(stripLeadingDigits(intrface.getSimpleName()));
 		if (intrface.getFormalCtTypeParameters() != null) {
 			elementPrinterHelper.writeFormalTypeParameters(intrface);
 		}
@@ -1884,7 +1880,7 @@ public class DefaultJavaPrettyPrinter implements CtVisitor, PrettyPrinter {
 			//?? are these annotations on correct place ??
 			elementPrinterHelper.writeAnnotations(ref);
 			if (ref.isLocalType()) {
-				printer.writeIdentifier(ref.getSimpleName().replaceAll("^[0-9]*", ""));
+				printer.writeIdentifier(stripLeadingDigits(ref.getSimpleName()));
 			} else {
 				printer.writeIdentifier(ref.getSimpleName());
 			}
@@ -2180,16 +2176,13 @@ public class DefaultJavaPrettyPrinter implements CtVisitor, PrettyPrinter {
 		this.minimizeRoundBrackets = minimizeRoundBrackets;
 	}
 
+
 	@Override
 	public <T> void visitCtRecord(CtRecord<T> recordType) {
 		context.pushCurrentThis(recordType);
 		if (recordType.getSimpleName() != null && !CtType.NAME_UNKNOWN.equals(recordType.getSimpleName()) && !recordType.isAnonymous()) {
 			visitCtType(recordType);
-			if (recordType.isLocalType()) {
-				printer.writeKeyword("record").writeSpace().writeIdentifier(recordType.getSimpleName().replaceAll("^[0-9]*", ""));
-			} else {
-				printer.writeKeyword("record").writeSpace().writeIdentifier(recordType.getSimpleName());
-			}
+			printer.writeKeyword("record").writeSpace().writeIdentifier(stripLeadingDigits(recordType.getSimpleName()));
 			elementPrinterHelper.printList(recordType.getRecordComponents(), null, false, "(", false, false, ",", true, false, ")", this::visitCtRecordComponent);
 			elementPrinterHelper.writeFormalTypeParameters(recordType);
 			elementPrinterHelper.writeImplementsClause(recordType);
@@ -2209,6 +2202,19 @@ public class DefaultJavaPrettyPrinter implements CtVisitor, PrettyPrinter {
 		visitCtTypeReference(recordComponent.getType());
 		printer.writeSpace();
 		printer.writeIdentifier(recordComponent.getSimpleName());
+
+  }
+
+	protected String stripLeadingDigits(String simpleName) {
+		int i = 0;
+		while (i < simpleName.length()) {
+			if (!Character.isDigit(simpleName.charAt(i))) {
+				return simpleName.substring(i);
+			}
+			i++;
+		}
+		return simpleName;
+
 	}
 
 }

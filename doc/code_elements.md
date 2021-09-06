@@ -524,6 +524,7 @@ int x = switch(i) { // <-- switch expression
     }
 
 ```
+
 ### CtRecord
 [(javadoc)](http://spoon.gforge.inria.fr/mvnsites/spoon-core/apidocs/spoon/reflect/declaration/CtRecord.html)
 ```java
@@ -540,3 +541,16 @@ record Foo(int bar) {
 
 }
 ```
+
+### CtInterface
+[(javadoc)](http://spoon.gforge.inria.fr/mvnsites/spoon-core/apidocs/spoon/reflect/declaration/CtInterface.html)
+
+```java
+
+    // an interface definition
+    interface Foo {
+       void bar();
+    }
+
+```
+
