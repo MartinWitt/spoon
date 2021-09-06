@@ -2180,19 +2180,16 @@ public class DefaultJavaPrettyPrinter implements CtVisitor, PrettyPrinter {
 	@Override
 	public <T> void visitCtRecord(CtRecord<T> recordType) {
 		context.pushCurrentThis(recordType);
-		if (recordType.getSimpleName() != null && !CtType.NAME_UNKNOWN.equals(recordType.getSimpleName()) && !recordType.isAnonymous()) {
-			visitCtType(recordType);
-			printer.writeKeyword("record").writeSpace().writeIdentifier(stripLeadingDigits(recordType.getSimpleName()));
-			elementPrinterHelper.printList(recordType.getRecordComponents(), null, false, "(", false, false, ",", true, false, ")", this::visitCtRecordComponent);
-			elementPrinterHelper.writeFormalTypeParameters(recordType);
-			elementPrinterHelper.writeImplementsClause(recordType);
-		}
+		visitCtType(recordType);
+		printer.writeKeyword("record").writeSpace().writeIdentifier(stripLeadingDigits(recordType.getSimpleName()));
+		elementPrinterHelper.printList(recordType.getRecordComponents(), null, false, "(", false, false, ",", true, false, ")", this::visitCtRecordComponent);
+		elementPrinterHelper.writeFormalTypeParameters(recordType);
+		elementPrinterHelper.writeImplementsClause(recordType);
 		printer.writeSpace().writeSeparator("{").incTab();
 		elementPrinterHelper.writeElementList(recordType.getTypeMembers());
 		getPrinterHelper().adjustEndPosition(recordType);
 		printer.decTab().writeSeparator("}");
 		context.popCurrentThis();
-
 	}
 
 
@@ -2203,7 +2200,7 @@ public class DefaultJavaPrettyPrinter implements CtVisitor, PrettyPrinter {
 		printer.writeSpace();
 		printer.writeIdentifier(recordComponent.getSimpleName());
 
-  }
+	}
 
 	protected String stripLeadingDigits(String simpleName) {
 		int i = 0;
