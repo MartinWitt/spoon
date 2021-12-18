@@ -20,7 +20,7 @@ import spoon.support.sniper.internal.ElementSourceFragment;
 public class SourceFragmentCreator extends ChangeCollector {
 	@Override
 	protected void onChange(CtElement currentElement, CtRole role) {
-		if (!currentElement.isParentInitialized()) {
+		if (!currentElement.isParentInitialized() && !(currentElement instanceof CompilationUnit)) {
 			//parent is not initialized. It is just creation of a temporary element
 			//ignore such "change"
 			return;
