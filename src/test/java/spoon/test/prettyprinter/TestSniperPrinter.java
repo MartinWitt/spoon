@@ -46,6 +46,7 @@ import spoon.reflect.reference.CtExecutableReference;
 import spoon.reflect.reference.CtReference;
 import spoon.reflect.reference.CtTypeReference;
 import spoon.reflect.visitor.filter.TypeFilter;
+import spoon.support.compiler.jdt.PositionBuilder;
 import spoon.support.modelobs.ChangeCollector;
 import spoon.support.modelobs.SourceFragmentCreator;
 import spoon.support.sniper.SniperJavaPrettyPrinter;
@@ -60,6 +61,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.UnsupportedEncodingException;
+import java.lang.annotation.Annotation;
 import java.nio.charset.Charset;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -841,6 +843,23 @@ public class TestSniperPrinter {
 				assertThat(result, containsString("private static final java.lang.Integer x;"));
 
 		testSniper("sniperPrinter.SpaceAfterFinal", modifyField, assertContainsSpaceAfterFinal);
+	}
+	@Test
+	void testSniperAddsNewLineAfterAnnotation() {
+		Consumer<CtType<?>> modifyField = type -> {
+			Factory factory = type.getFactory();
+			CtMethod<?> field = type.getMethodsByName("bar").get(0);
+			CtAnnotation<Annotation> annotation =
+					factory.createAnnotation(factory.createReference("java.lang.Deprecated"));
+			annotation.setPosition(factory.Core()
+					.createPartialSourcePosition(annotation.getPosition().getCompilationUnit()));
+			field.addAnnotation(annotation);
+
+		};
+		BiConsumer<CtType<?>, String> assertContainsSpaceAfterFinal = (type, result) ->
+		assertThat(result, containsString("@java.lang.Deprecated" + System.lineSeparator()));
+
+		testSniper("sniperPrinter.NewLineAfterAnnotation", modifyField, assertContainsSpaceAfterFinal);
 	}
 
 	@Nested

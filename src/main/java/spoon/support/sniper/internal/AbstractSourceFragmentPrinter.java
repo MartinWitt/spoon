@@ -86,6 +86,12 @@ abstract class AbstractSourceFragmentPrinter implements SourceFragmentPrinter {
 			}
 		}
 		int fragmentIndex = findIFragmentIndexCorrespondingToEvent(event);
+		if (event.getRole() == CtRole.ANNOTATION) {
+			//we have to print all annotations before this element
+			//so we have to print all spaces and comments before this element
+			// printSpaces(getLastNonSpaceNonCommentBefore(fragmentIndex, childFragmentIdx), fragmentIndex);
+			int a = 3;
+		}
 		if (fragmentIndex < 0) {
 			/*
 			 * the token did not exist in origin sources. Print spaces made by DJPP
@@ -122,6 +128,12 @@ abstract class AbstractSourceFragmentPrinter implements SourceFragmentPrinter {
 	 * @param fragmentIndex index of fragment whose prefix spaces has to be printed or -1 if origin source fragment was not found
 	 */
 	protected void printSpaces(int fromIndex, int fragmentIndex) {
+		if (fragmentIndex == 0 && fromIndex == 0) {
+			for (Runnable runnable : separatorActions) {
+				runnable.run();
+			}
+			return;
+		}
 		if (fragmentIndex < 0) {
 			/*
 			 * the token did not exist in origin sources. Print spaces made by DJPP
