@@ -149,7 +149,7 @@ public class PrinterHelper {
 		}
 	}
 
-	protected void autoWriteTabs() {
+	public void autoWriteTabs() {
 		if (shouldWriteTabs) {
 			writeTabsInternal();
 			shouldWriteTabs = false;

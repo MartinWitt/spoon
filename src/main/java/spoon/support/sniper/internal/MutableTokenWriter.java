@@ -44,7 +44,7 @@ public class MutableTokenWriter implements TokenWriter {
 		 * We override this method to use the correct style of indentation for new elements.
 		 */
 		@Override
-		protected void autoWriteTabs() {
+		public void autoWriteTabs() {
 			int setTabulationSize = env.getTabulationSize();
 			env.useTabulations(originSourceUsesTabulations);
 			env.setTabulationSize(originSourceTabulationSize);
