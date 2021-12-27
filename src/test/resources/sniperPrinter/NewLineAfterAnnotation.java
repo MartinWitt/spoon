@@ -2,7 +2,5 @@ package sniperPrinter;
 
 class NewLineAfterAnnotation {
 
-  void bar() {
-
-  }
+	void bar() {}
 }

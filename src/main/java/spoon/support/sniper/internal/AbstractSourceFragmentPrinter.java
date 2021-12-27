@@ -16,7 +16,6 @@ import spoon.reflect.code.CtComment;
 import spoon.reflect.cu.SourcePositionHolder;
 import spoon.reflect.declaration.CtModifiable;
 import spoon.reflect.path.CtRole;
-
 import static spoon.support.sniper.internal.ElementSourceFragment.findIndexOfNextFragment;
 import static spoon.support.sniper.internal.ElementSourceFragment.filter;
 import static spoon.support.sniper.internal.ElementSourceFragment.checkCollectionItems;
@@ -92,6 +91,11 @@ abstract class AbstractSourceFragmentPrinter implements SourceFragmentPrinter {
 			// printSpaces(getLastNonSpaceNonCommentBefore(fragmentIndex, childFragmentIdx), fragmentIndex);
 			int a = 3;
 		}
+		if (fragmentIndex == 0) {
+			printSpaces(childFragmentIdx, -1);
+			event.printSourceFragment(null, ModificationStatus.MODIFIED);
+			return -1;
+		}
 		if (fragmentIndex < 0) {
 			/*
 			 * the token did not exist in origin sources. Print spaces made by DJPP
@@ -128,12 +132,12 @@ abstract class AbstractSourceFragmentPrinter implements SourceFragmentPrinter {
 	 * @param fragmentIndex index of fragment whose prefix spaces has to be printed or -1 if origin source fragment was not found
 	 */
 	protected void printSpaces(int fromIndex, int fragmentIndex) {
-		if (fragmentIndex == 0 && fromIndex == 0) {
-			for (Runnable runnable : separatorActions) {
-				runnable.run();
-			}
-			return;
-		}
+		//if (fragmentIndex == 0 && fromIndex == 0) {
+		//	for (Runnable runnable : separatorActions) {
+		//		runnable.run();
+		//	}
+		//	return;
+		//}
 		if (fragmentIndex < 0) {
 			/*
 			 * the token did not exist in origin sources. Print spaces made by DJPP

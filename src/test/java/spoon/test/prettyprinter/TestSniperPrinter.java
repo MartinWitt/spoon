@@ -851,8 +851,6 @@ public class TestSniperPrinter {
 			CtMethod<?> field = type.getMethodsByName("bar").get(0);
 			CtAnnotation<Annotation> annotation =
 					factory.createAnnotation(factory.createReference("java.lang.Deprecated"));
-			annotation.setPosition(factory.Core()
-					.createPartialSourcePosition(annotation.getPosition().getCompilationUnit()));
 			field.addAnnotation(annotation);
 
 		};
