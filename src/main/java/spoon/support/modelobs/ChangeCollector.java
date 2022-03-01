@@ -7,6 +7,7 @@
  */
 package spoon.support.modelobs;
 
+import java.io.Serializable;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashSet;
@@ -27,7 +28,7 @@ import spoon.reflect.visitor.chain.ScanningMode;
 /**
  * Listens on changes  on the spoon model and remembers them
  */
-public class ChangeCollector {
+public class ChangeCollector implements Serializable {
 	private final Map<CtElement, Set<CtRole>> elementToChangeRole = new IdentityHashMap<>();
 	private final ChangeListener changeListener = new ChangeListener();
 
@@ -159,7 +160,7 @@ public class ChangeCollector {
 		roles.add(role);
 	}
 
-	private class ChangeListener implements FineModelChangeListener {
+	private class ChangeListener implements FineModelChangeListener, Serializable {
 		private ChangeCollector getChangeCollector() {
 			return ChangeCollector.this;
 		}
