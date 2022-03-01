@@ -23,11 +23,11 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        java: [11, 16]
+        java: [11, 17]
         os: [ubuntu-latest, windows-latest]
         exclude:
           - os: windows-latest
-            java: 16
+            java: 17
 
 
     env:
@@ -64,8 +64,10 @@ jobs:
         run: timeout 20 mvn -B test || echo "Done fetching dependencies"
         shell: bash
       - name: Test
-        run: mvn test
-
+        run: 
+          mvn test
+      - name: print run tests
+        run: cat testResults.spoon
   coverage:
     runs-on: ubuntu-latest
     env:
@@ -75,7 +77,7 @@ jobs:
       - uses: actions/checkout@ec3a7ce113134d7a93b817d10a8272cb61118579 # renovate: tag=v2.4.0
       - uses: actions/setup-java@f0bb91606209742fe3ea40199be2f3ef195ecabf # renovate: tag=v2.5.0
         with:
-          java-version: 16
+          java-version: 17
           distribution: ${{ env.JAVA_DISTRIBUTION }}
 
       - name: Get date for cache # see https://github.com/actions/cache README
@@ -111,9 +113,9 @@ jobs:
           fetch-depth: 0
       - uses: actions/setup-java@f0bb91606209742fe3ea40199be2f3ef195ecabf # renovate: tag=v2.5.0
         with:
-          java-version: 16
+          java-version: 17
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-      - uses: actions/setup-python@f38219332975fe8f9c04cca981d674bf22aea1d3 # renovate: tag=v2.3.1
+      - uses: actions/setup-python@7f80679172b057fc5e90d70d197929d454754a5a # renovate: tag=v2.3.2
         with:
           python-version: 3.6
 
@@ -139,71 +141,30 @@ jobs:
     runs-on: ubuntu-latest
     env:
       MAVEN_OPTS: -Dhttp.keepAlive=false -Dmaven.wagon.http.pool=false
-      QODANA_LINTER: jetbrains/qodana-jvm-community:2021.2
+      QODANA_LINTER: jetbrains/qodana-jvm-community:2021.3
     name: code-quality qodana
     steps:
       - name: Checkout
-        uses: actions/checkout@5a4ac9002d0be2fb38bd78e4b4dbde5606d7042f # renovate: tag=v2.3.4
+        uses: actions/checkout@ec3a7ce113134d7a93b817d10a8272cb61118579 # renovate: tag=v2.4.0
         with:
           path: pull_request
-      - name: Checkout
-        uses: actions/checkout@5a4ac9002d0be2fb38bd78e4b4dbde5606d7042f # renovate: tag=v2.3.4
-        with:
-          path: master
-          ref: master
-      - name: copy config file
-        run: cp pull_request/qodana.yml master/qodana.yml
       - uses: actions/setup-java@f0bb91606209742fe3ea40199be2f3ef195ecabf # renovate: tag=v2.5.0
         with:
-          java-version: 16
+          java-version: 17
           distribution: ${{ env.JAVA_DISTRIBUTION }}
-      - name: "Create folder"
-        run: "mkdir -p ${{ github.workspace }}/result/master"
+      - name: git reset
+        run: cd pull_request && git fetch && git reset --soft origin/master
       - name: Qodana - Code Inspection
-        uses: JetBrains/qodana-action@ef235112b1ec7097eba42e2c42a6a86069ed9232 # renovate: tag=v4.1.1
-        with:
-          linter: ${{ env.QODANA_LINTER }}
-          project-dir: "${{ github.workspace }}/master"
-          inspected-dir: ./src/main/java # only main spoon project at first
-          results-dir:  "${{ github.workspace }}/result/master"
-      - name: Qodana - Code Inspection
-        uses: JetBrains/qodana-action@ef235112b1ec7097eba42e2c42a6a86069ed9232 # renovate: tag=v4.1.1
-        continue-on-error: true
+        uses: JetBrains/qodana-action@6df92dd1240ad63ed7956fa74069d636067d574d # renovate: tag=v4.2.5
         with:
           linter: ${{ env.QODANA_LINTER }}
           project-dir: "${{ github.workspace }}/pull_request"
           inspected-dir: ./src/main/java # only main spoon project at first
-          baseline-path: "/data/results/master/qodana.sarif.json"
-          baseline-include-absent: true
           results-dir:  "${{ github.workspace }}/result"
-          fail-threshold: 1
-      - name: Print problems(full)
-        run: jq '.runs | .[0].results | map(select (.baselineState == "new"))' ${{ github.workspace }}/result/qodana.sarif.json
-      - name: Print problems(short)
-        run: |
-          jq -r '.runs
-          | .[0].results
-          | map(
-             select (.baselineState == "new") |
-             {
-                 text: .message.text,
-                 location: .locations | map({
-                       snippet: .physicalLocation.contextRegion.snippet.text,
-                       file: .physicalLocation.artifactLocation.uri,
-                       position: ((.physicalLocation.contextRegion.startLine | tostring) + ":" + (.physicalLocation.contextRegion.startColumn | tostring))
-                   })
-             }
-          )
-          | map(
-             "## " + .text + "\n" +
-             (.location
-               | map(
-                 "In file " + .file + " at " + .position + "\n```java\n" + .snippet + "\n```"
-               )
-               | join("\n")
-             )
-          )
-          | join("\n\n----\n\n")' \
-          ${{ github.workspace }}/result/qodana.sarif.json
-          VIOLATIONS=$(jq '.runs | .[0].results | map(select (.baselineState == "new")) | length' ${{ github.workspace }}/result/qodana.sarif.json)
-          if [ "$VIOLATIONS" -gt "0" ]; then exit 1; fi
+          changes: true
+          fail-threshold: 0
+          use-annotations: false
+      - uses: github/codeql-action/upload-sarif@v1
+        if: always()
+        with:
+          sarif_file: "${{ github.workspace }}/result/qodana.sarif.json"
