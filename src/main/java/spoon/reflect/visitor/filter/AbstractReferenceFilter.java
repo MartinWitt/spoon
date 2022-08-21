@@ -9,6 +9,8 @@ package spoon.reflect.visitor.filter;
 
 import spoon.reflect.reference.CtReference;
 
+
+
 /**
  * This class defines an abstract reference filter that needs to be subclassed
  * in order to define the matching criteria.
@@ -18,18 +20,16 @@ import spoon.reflect.reference.CtReference;
  */
 public abstract class AbstractReferenceFilter<T extends CtReference> extends AbstractFilter<T> {
 
-	/**
-	 * Creates a reference filter with the type of the potentially matching
-	 * references.
-	 */
+	
 	@SuppressWarnings("unchecked")
-	public AbstractReferenceFilter(Class<? super T> type) {
+	protected AbstractReferenceFilter(Class<? super T> type) {
 		super(type);
 	}
 
-	/**
+	
+/**
 	 * Creates a filter with the type computed by reflection from the matches method parameter
 	 */
-	public AbstractReferenceFilter() {
+	protected AbstractReferenceFilter() {
 	}
 }
