@@ -29,11 +29,9 @@ public abstract class AbstractAnnotationProcessor<A extends Annotation, E extend
 
 	Map<String, Class<? extends A>> processedAnnotationTypes = new TreeMap<>();
 
-	/**
-	 * Empty constructor only for all processors (invoked by Spoon).
-	 */
+	
 	@SuppressWarnings("unchecked")
-	public AbstractAnnotationProcessor() {
+	protected AbstractAnnotationProcessor() {
 		clearProcessedElementType();
 
 		for (Method m : getClass().getMethods()) {
