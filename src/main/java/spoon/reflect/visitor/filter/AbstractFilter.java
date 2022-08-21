@@ -23,19 +23,15 @@ public abstract class AbstractFilter<T extends CtElement> implements Filter<T> {
 
 	private Class<T> type;
 
-	/**
-	 * Creates a filter with the type of the potentially matching elements.
-	 */
+	
 	@SuppressWarnings("unchecked")
-	public AbstractFilter(Class<? super T> type) {
+	protected AbstractFilter(Class<? super T> type) {
 		this.type = (Class<T>) type;
 	}
 
-	/**
-	 * Creates a filter with the type computed by reflection from the matches method parameter
-	 */
+	
 	@SuppressWarnings("unchecked")
-	public AbstractFilter() {
+	protected AbstractFilter() {
 		Method method = RtHelper.getMethod(getClass(), "matches", 1);
 		if (method == null) {
 			throw new SpoonException("The method matches with one parameter was not found on the class " + getClass().getName());
