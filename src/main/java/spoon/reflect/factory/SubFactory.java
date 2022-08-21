@@ -18,7 +18,7 @@ public abstract class SubFactory {
 	/**
 	 * The sub-factory constructor takes an instance of the parent factory.
 	 */
-	public SubFactory(Factory factory) {
+	protected SubFactory(Factory factory) {
 		this.factory = factory;
 	}
 }
