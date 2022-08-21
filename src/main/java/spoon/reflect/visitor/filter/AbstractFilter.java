@@ -7,12 +7,13 @@
  */
 package spoon.reflect.visitor.filter;
 
-import java.lang.reflect.Method;
-
 import spoon.SpoonException;
 import spoon.reflect.declaration.CtElement;
 import spoon.reflect.visitor.Filter;
 import spoon.support.util.RtHelper;
+
+import java.lang.reflect.Method;
+
 
 /**
  * Defines an abstract filter based on matching on the element types.
@@ -23,19 +24,15 @@ public abstract class AbstractFilter<T extends CtElement> implements Filter<T> {
 
 	private Class<T> type;
 
-	/**
-	 * Creates a filter with the type of the potentially matching elements.
-	 */
+	
 	@SuppressWarnings("unchecked")
-	public AbstractFilter(Class<? super T> type) {
+	protected AbstractFilter(Class<? super T> type) {
 		this.type = (Class<T>) type;
 	}
 
-	/**
-	 * Creates a filter with the type computed by reflection from the matches method parameter
-	 */
+	
 	@SuppressWarnings("unchecked")
-	public AbstractFilter() {
+	protected AbstractFilter() {
 		Method method = RtHelper.getMethod(getClass(), "matches", 1);
 		if (method == null) {
 			throw new SpoonException("The method matches with one parameter was not found on the class " + getClass().getName());
