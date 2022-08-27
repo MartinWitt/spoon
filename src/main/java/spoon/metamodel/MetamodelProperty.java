@@ -36,6 +36,14 @@ import spoon.support.DerivedProperty;
 import spoon.support.UnsettableProperty;
 import spoon.support.util.RtHelper;
 
+
+
+
+
+
+
+
+
 /**
  * Represents a property of the Spoon metamodel.
  * A property:
@@ -44,67 +52,64 @@ import spoon.support.util.RtHelper;
  *   - encapsulates a pair ({@link CtRole}, {@link MetamodelConcept}).
  *   - captures both the type of the field (eg list) and the type of items (eg String).
  */
-public class MetamodelProperty {
-	/**
+public class MetamodelProperty {	/**
 	 * Name of the field
 	 */
-	private final String name;
-	/**
+	private final String name;	/**
 	 * {@link CtRole} of the field
 	 */
-	private final CtRole role;
-	/**
+	private final CtRole role;	/**
 	 * The list of {@link MetamodelConcept}s which contains this field
 	 */
-	private final MetamodelConcept ownerConcept;
-	/**
+	private final MetamodelConcept ownerConcept;	/**
 	 * Type of value container [single, list, set, map]
 	 */
-	private ContainerKind valueContainerType;
-	/**
+	private ContainerKind valueContainerType;	/**
 	 * The type of value of this property - can be Set, List, Map or any non collection type
 	 */
 	private CtTypeReference<?> valueType;
 	/**
 	 * The item type of value of this property - can be non collection type
 	 */
-	private CtTypeReference<?> itemValueType;
-
-	private RoleHandler roleHandler;
-
+	private CtTypeReference<?> itemValueType;	private RoleHandler roleHandler;
 	private Boolean derived;
 	private Boolean unsettable;
 
 	private Map<MMMethodKind, List<MMMethod>> methodsByKind = new EnumMap<>(MMMethodKind.class);
 	private Map<String, MMMethod> methodsBySignature;
 
-	/**
+	
+
+
+
+/**
 	 * methods of this field defined directly on ownerType.
 	 * There is PropertyGetter or PropertySetter annotation with `role` of this {@link MetamodelProperty}
 	 */
 	private final List<MMMethod> roleMethods = new ArrayList<>();
-	/**
+	
+/**
 	 * methods of this field grouped by signature defined directly on ownerType.
 	 * There is PropertyGetter or PropertySetter annotation with `role` of this {@link MetamodelProperty}
 	 * note: There can be up to 2 methods in this list. 1) declaration from interface, 2) implementation from class
 	 */
-	private final Map<String, MMMethod> roleMethodsBySignature = new HashMap<>();
-	/**
+	private final Map<String, MMMethod> roleMethodsBySignature = new HashMap<>();	/**
 	 * List of {@link MetamodelProperty} with same `role`, from super type of `ownerConcept` {@link MetamodelConcept}
 	 */
-	private final List<MetamodelProperty> superProperties = new ArrayList<>();
-
-	MetamodelProperty(String name, CtRole role, MetamodelConcept ownerConcept) {
+	private final List<MetamodelProperty> superProperties = new ArrayList<>();	MetamodelProperty(String name, CtRole role, MetamodelConcept ownerConcept) {
 		this.name = name;
 		this.role = role;
 		this.ownerConcept = ownerConcept;
-	}
-
-	void addMethod(CtMethod<?> method) {
+	}	void addMethod(CtMethod<?> method) {
 		addMethod(method, true);
 	}
 
-	/**
+	
+
+
+
+
+/**
 	 * @param method
 	 * @param createIfNotExist
 	 * @return existing {@link MMMethod}, which overrides `method` or creates and registers new one if `createIfNotExist`==true
@@ -128,9 +133,7 @@ public class MetamodelProperty {
 			return mmMethod;
 		}
 		return null;
-	}
-
-	void addSuperField(MetamodelProperty superMMField) {
+	}	void addSuperField(MetamodelProperty superMMField) {
 		if (addUniqueObject(superProperties, superMMField)) {
 			// we copy all methods of the super property
 			for (MMMethod superMethod : superMMField.getRoleMethods()) {
@@ -141,17 +144,15 @@ public class MetamodelProperty {
 				addMethod(method, true);
 			}
 		}
-	}
-
-	public String getName() {
+	}	public String getName() {
 		return name;
 	}
-
 	public CtRole getRole() {
 		return role;
 	}
 
-	/** returns the concept that holds this property */
+	
+/** returns the concept that holds this property */
 	public MetamodelConcept getOwner() {
 		return ownerConcept;
 	}
@@ -160,7 +161,6 @@ public class MetamodelProperty {
 	public ContainerKind getContainerKind() {
 		return valueContainerType;
 	}
-
 	CtTypeReference<?> detectValueType() {
 		MMMethod mmGetMethod = getMethod(MMMethodKind.GET);
 		if (mmGetMethod == null) {
@@ -218,7 +218,13 @@ public class MetamodelProperty {
 		}
 	}
 
-	/**
+	
+
+
+
+
+
+/**
 	 * Return the type of the field
 	 * for List&lt;String&gt; field the ValueType is List
 	 * for String field the ValueType is String
@@ -243,13 +249,10 @@ public class MetamodelProperty {
 			getTypeOfField();
 		}
 		return itemValueType;
-	}
-
-	public MMMethod getMethod(MMMethodKind kind) {
+	}	public MMMethod getMethod(MMMethodKind kind) {
 		List<MMMethod> ms = getMethods(kind);
 		return !ms.isEmpty() ? ms.get(0) : null;
 	}
-
 	/**
 	 * @return {@link MMMethod} accessing this property, which has signature `signature`
 	 */
@@ -266,7 +269,8 @@ public class MetamodelProperty {
 		return methodsBySignature.get(signature);
 	}
 
-	/**
+	
+/**
 	 * @param kind {@link MMMethodKind}
 	 * @return methods of required `kind`
 	 */
@@ -274,7 +278,6 @@ public class MetamodelProperty {
 		List<MMMethod> ms = methodsByKind.get(kind);
 		return ms == null ? Collections.emptyList() : Collections.unmodifiableList(ms);
 	}
-
 	/**
 	 * @return all methods which are accessing this property
 	 */
@@ -284,16 +287,13 @@ public class MetamodelProperty {
 			res.addAll(methods);
 		}
 		return Collections.unmodifiableSet(res);
-	}
-
-	void sortByBestMatch() {
+	}	void sortByBestMatch() {
 		//resolve conflicts using value type. Move the most matching method to 0 index
 		//in order GET, SET and others
 		for (MMMethodKind mk : MMMethodKind.values()) {
 			sortByBestMatch(mk);
 		}
 	}
-
 	void sortByBestMatch(MMMethodKind key) {
 		List<MMMethod> methods = methodsByKind.get(key);
 		if (methods != null && methods.size() > 1) {
@@ -305,7 +305,13 @@ public class MetamodelProperty {
 		}
 	}
 
-	/**
+	
+
+
+
+
+
+/**
 	 * @param methods
 	 * @param key
 	 * @return index of the method which best matches the `key` accessor of this field
@@ -323,9 +329,7 @@ public class MetamodelProperty {
 			}
 			return getIdxOfBestMatchByInputParameter(methods, key, mmGetMethod.getReturnType());
 		}
-	}
-
-	private int getIdxOfBestMatchByReturnType(List<MMMethod> methods, MMMethodKind key) {
+	}	private int getIdxOfBestMatchByReturnType(List<MMMethod> methods, MMMethodKind key) {
 		if (methods.size() > 2) {
 			throw new SpoonException("Resolving of more then 2 conflicting getters is not supported. There are: " + methods);
 		}
@@ -356,7 +360,6 @@ public class MetamodelProperty {
 		// else report ambiguity
 		return -1;
 	}
-
 	/**
 	 * @return true if item type of `iterableType` is super type of `itemType`
 	 */
@@ -366,9 +369,7 @@ public class MetamodelProperty {
 			return itemType.isSubtypeOf(iterableItemType);
 		}
 		return false;
-	}
-
-	private int getIdxOfBestMatchByInputParameter(List<MMMethod> methods, MMMethodKind key, CtTypeReference<?> expectedValueType)  {
+	}	private int getIdxOfBestMatchByInputParameter(List<MMMethod> methods, MMMethodKind key, CtTypeReference<?> expectedValueType)  {
 		int idx = -1;
 		MatchLevel maxMatchLevel = null;
 		if (key.isMulti()) {
@@ -397,7 +398,6 @@ public class MetamodelProperty {
 		}
 		return idx;
 	}
-
 	private static CtTypeReference<?> getTypeofItems(CtTypeReference<?> valueType) {
 		ContainerKind valueContainerType = containerKindOf(valueType.getActualClass());
 		if (valueContainerType == ContainerKind.SINGLE) {
@@ -406,29 +406,36 @@ public class MetamodelProperty {
 		CtTypeReference<?> itemValueType;
 		if (valueContainerType == ContainerKind.MAP) {
 			if (String.class.getName().equals(valueType.getActualTypeArguments().get(0).getQualifiedName()) == false) {
-				throw new SpoonException("Unexpected container of type: " + valueType.toString());
-			}
-			itemValueType = valueType.getActualTypeArguments().get(1);
+				throw new SpoonException("Unexpected container of type: " + valueType);
+
+			}			itemValueType = valueType.getActualTypeArguments().get(1);
+
 		} else {
 			//List or Set
 			itemValueType = valueType.getActualTypeArguments().get(0);
-		}
-		if (itemValueType instanceof CtTypeParameterReference) {
+		}		if (itemValueType instanceof CtTypeParameterReference) {
 			itemValueType = ((CtTypeParameterReference) itemValueType).getBoundingType();
 			if (itemValueType == null) {
 				itemValueType = valueType.getFactory().Type().OBJECT;
 			}
 		}
 		return itemValueType;
-	}
 
+	}
 	private enum MatchLevel {
 		SUBTYPE,
 		ERASED_EQUALS,
-		EQUALS
+		EQUALS;
 	}
 
-	/**
+	
+
+
+
+
+
+
+/**
 	 * Checks whether expectedType and realType are matching.
 	 *
 	 * @param expectedType
@@ -452,9 +459,7 @@ public class MetamodelProperty {
 			return MatchLevel.SUBTYPE;
 		}
 		return null;
-	}
-
-	/**
+	}	/**
 	 * @return true if this {@link MetamodelProperty} is derived in owner concept, ig has the annotation @{@link DerivedProperty}.
 	 */
 	public boolean isDerived() {
@@ -493,7 +498,6 @@ public class MetamodelProperty {
 		}
 		return derived;
 	}
-
 	/**
 	 * @return true if this {@link MetamodelProperty} is unsettable in owner concept
 	 * ie. if the property has the annotation @{@link UnsettableProperty}
@@ -520,9 +524,7 @@ public class MetamodelProperty {
 
 		}
 		return unsettable;
-	}
-
-	private List<MMMethod> getRoleMethods() {
+	}	private List<MMMethod> getRoleMethods() {
 		return Collections.unmodifiableList(roleMethods);
 	}
 
@@ -531,7 +533,11 @@ public class MetamodelProperty {
 		return ownerConcept.getName() + "#" + getName() + "<" + valueType + ">";
 	}
 
-	/**
+	
+
+
+
+/**
 	 * @return the super {@link MetamodelProperty} which has same valueType and which is upper in the metamodel hierarchy
 	 * For example:
 	 * The super property of {@link CtField}#NAME is {@link CtNamedElement}#NAME
@@ -562,9 +568,7 @@ public class MetamodelProperty {
 			}
 		}
 		return potentialRootSuperFields.get(idx);
-	}
-
-	private	static ContainerKind containerKindOf(Class<?> valueClass) {
+	}	private	static ContainerKind containerKindOf(Class<?> valueClass) {
 		if (List.class.isAssignableFrom(valueClass)) {
 			return ContainerKind.LIST;
 		}
@@ -576,7 +580,6 @@ public class MetamodelProperty {
 		}
 		return ContainerKind.SINGLE;
 	}
-
 	/**
 	 * @return {@link RoleHandler} which can access runtime data of this Property
 	 */
@@ -587,53 +590,52 @@ public class MetamodelProperty {
 			roleHandler = RoleHandlerHelper.getRoleHandler((Class) ownerConcept.getMetamodelInterface().getActualClass(), role);
 		}
 		return roleHandler;
-	}
+	}	static boolean useRuntimeMethodInvocation = false;
 
-	static boolean useRuntimeMethodInvocation = false;
+	
 
-	/**
+
+/**
 	 * @param element an instance whose attribute value is read
 	 * @return a value of attribute defined by this {@link MetamodelProperty} from the provided `element`
 	 */
-	public <T, U> U getValue(T element) {
-		if (useRuntimeMethodInvocation) {
-			MMMethod method = getMethod(MMMethodKind.GET);
-			if (method != null) {
-				Method rtMethod = RtHelper.getMethod(getOwner().getImplementationClass().getActualClass(), method.getName(), 0);
+	public <T, U> U getValue(T element) {		if (useRuntimeMethodInvocation) {			MMMethod method = getMethod(MMMethodKind.GET);			if (method != null) {				Method rtMethod = RtHelper.getMethod(getOwner().getImplementationClass().getActualClass(), method.getName(), 0);
 				if (rtMethod != null) {
 					try {
 						return (U) rtMethod.invoke(element);
 					} catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
-						throw new SpoonException("Invocation of getter on " + toString() + " failed", e);
+						throw new SpoonException("Invocation of getter on " +  + " failed", e);
+
 					}
-				}
-				throw new SpoonException("Cannot invoke getter on " + toString());
+				}				throw new SpoonException("Cannot invoke getter on " + );
+
 			}
-		}
-		return getRoleHandler().getValue(element);
+		}		return getRoleHandler().getValue(element);
+
 	}
 
-	/**
+	
+
+
+/**
 	 * @param element an instance whose attribute value is set
 	 * @param value to be set value of attribute defined by this {@link MetamodelProperty} on the provided `element`
 	 */
-	public <T, U> void setValue(T element, U value) {
-		if (useRuntimeMethodInvocation) {
-			MMMethod method = getMethod(MMMethodKind.SET);
-			if (method != null) {
-				Method rtMethod = RtHelper.getMethod(getOwner().getImplementationClass().getActualClass(), method.getName(), 1);
+	public <T, U> void setValue(T element, U value) {		if (useRuntimeMethodInvocation) {			MMMethod method = getMethod(MMMethodKind.SET);			if (method != null) {				Method rtMethod = RtHelper.getMethod(getOwner().getImplementationClass().getActualClass(), method.getName(), 1);
 				if (rtMethod != null) {
 					try {
 						rtMethod.invoke(element, value);
 					} catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
-						throw new SpoonException("Invocation of setter on " + toString() + " failed", e);
-					}
-					return;
-				}
-				throw new SpoonException("Cannot invoke setter on " + toString());
+						throw new SpoonException("Invocation of setter on " +  + " failed", e);
+
+					}					return;
+
+				}				throw new SpoonException("Cannot invoke setter on " + );
+
 			}
-		}
-		getRoleHandler().setValue(element, value);
+		}		getRoleHandler().setValue(element, value);
+
 	}
+
 
 }
