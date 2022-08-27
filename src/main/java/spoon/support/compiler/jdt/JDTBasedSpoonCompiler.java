@@ -64,34 +64,35 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
 
+
+
+
+
 /**
  * Main class of Spoon to build the model.
  * Highly depends on {@link JDTBatchCompiler} for performing the job.
  */
-public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
-	protected INameEnvironment environment = null;
-	protected final List<CategorizedProblem> probs = new ArrayList<>();
-	protected final TreeBuilderRequestor requestor = new TreeBuilderRequestor(this);
-	protected Factory factory;
+public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {	protected INameEnvironment environment = null;	protected final List<CategorizedProblem> probs = new ArrayList<>();	protected final TreeBuilderRequestor requestor = new TreeBuilderRequestor(this);	protected Factory factory;
 	protected int javaCompliance = 7;
-	//list of java files or folders with java files which represents source of the CtModel
+	
+//list of java files or folders with java files which represents source of the CtModel
 	protected SpoonFolder sources = new VirtualFolder();
 	//list of java files or folders with java files which represents templates. Templates are added to CtModel too.
 	protected SpoonFolder templates = new VirtualFolder();
 	//The classpath used to build templates
-	protected String[] templateClasspath = new String[0];
-	protected List<CompilationUnitFilter> compilationUnitFilters = new ArrayList<>();
+	protected String[] templateClasspath = new String[0];	protected List<CompilationUnitFilter> compilationUnitFilters = new ArrayList<>();
 	private boolean sortList;
 
-	/**
+	
+
+
+/**
 	 * Default constructor
 	 */
 	public JDTBasedSpoonCompiler(Factory factory) {
 		this.factory = factory;
 		this.initializeCUCOmparator();
-	}
-
-	private void initializeCUCOmparator() {
+	}	private void initializeCUCOmparator() {
 		this.sortList = System.getenv("SPOON_SEED_CU_COMPARATOR") == null;
 	}
 
@@ -133,7 +134,6 @@ public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
 
 		return srcSuccess && templateSuccess;
 	}
-
 	private void checkModel() {
 		if (!factory.getEnvironment().checksAreSkipped()) {
 			factory.getModel().getUnnamedModule().accept(new AstParentConsistencyChecker());
@@ -141,6 +141,7 @@ public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
 	}
 
 	@Override
+
 	public boolean compile(InputType... types) {
 		factory.getEnvironment().debugMessage("compiling sources: " + factory.CompilationUnit().getMap().keySet());
 		long t = System.currentTimeMillis();
@@ -331,7 +332,6 @@ public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
 	public Factory getFactory() {
 		return factory;
 	}
-
 	protected boolean buildSources(JDTBuilder jdtBuilder) {
 		return buildUnitsAndModel(jdtBuilder, sources, getSourceClasspath(), "");
 	}
@@ -358,7 +358,15 @@ public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
 		return true;
 	}
 
-	/**
+	
+
+
+
+
+
+
+
+/**
 	 * Get the units from the given source folder and build the Spoon Model.
 	 * @param jdtBuilder The instance of JDTBuilder to prepare the right JDT arguments
 	 * @param sourcesFolder The source folder
@@ -373,11 +381,11 @@ public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
 		buildModel(units, factory);
 
 		return probs.isEmpty();
-	}
+	}	private static final CompilationUnitDeclaration[] EMPTY_RESULT = new CompilationUnitDeclaration[0];
 
-	private static final CompilationUnitDeclaration[] EMPTY_RESULT = new CompilationUnitDeclaration[0];
+	
 
-	/**
+/**
 	 * Build the CompilationUnit found in the source folder
 	 * @param jdtBuilder The instance of JDTBuilder to prepare the right JDT arguments
 	 * @param sourcesFolder The source folder
@@ -416,9 +424,7 @@ public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
 		batchCompiler.configure(args);
 
 		return batchCompiler.getUnits();
-	}
-
-	protected List<CompilationUnitDeclaration> sortCompilationUnits(CompilationUnitDeclaration[] units) {
+	}	protected List<CompilationUnitDeclaration> sortCompilationUnits(CompilationUnitDeclaration[] units) {
 		List<CompilationUnitDeclaration> unitList = new ArrayList<>(Arrays.asList(units));
 		if (this.sortList) {
 			unitList.sort(new FixedOrderBasedOnFileNameCompilationUnitComparator());
@@ -427,31 +433,25 @@ public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
 		}
 
 		return unitList;
-	}
-
-	protected void buildModel(CompilationUnitDeclaration[] units, Factory aFactory) {
-		JDTTreeBuilder builder = new JDTTreeBuilder(aFactory);
-		List<CompilationUnitDeclaration> unitList = this.sortCompilationUnits(units);
-
-		forEachCompilationUnit(unitList, SpoonProgress.Process.MODEL, unit -> {
+	}	protected void buildModel(CompilationUnitDeclaration[] units, Factory aFactory) {		JDTTreeBuilder builder = new JDTTreeBuilder(aFactory);		List<CompilationUnitDeclaration> unitList = this.sortCompilationUnits(units);		forEachCompilationUnit(unitList, SpoonProgress.Process.MODEL, unit -> {
 			// we need first to go through the whole model before getting the right reference for imports
 			traverseUnitDeclaration(builder, unit);
 		});
-		//we need first imports before we can place comments. Mainly comments on imports need that
+		
+//we need first imports before we can place comments. Mainly comments on imports need that
 		forEachCompilationUnit(unitList, SpoonProgress.Process.IMPORT, unit -> {
 			new JDTImportBuilder(unit, aFactory).build();
-		});
-		if (getFactory().getEnvironment().isCommentsEnabled()) {
+		});		if (getFactory().getEnvironment().isCommentsEnabled()) {
 			forEachCompilationUnit(unitList, SpoonProgress.Process.COMMENT_LINKING, unit -> {
 				try {
 					new JDTCommentBuilder(unit, aFactory).build();
 				} catch (Exception e) {
-					getEnvironment().report(null, Level.ERROR, "JDTCommentBuilder crashed with the error, some comments may be missing in the model: " + e.toString());
+					getEnvironment().report(null, Level.ERROR, "JDTCommentBuilder crashed with the error, some comments may be missing in the model: " + spoon.support.compiler.jdt.e);
+
 				}
 			});
 		}
 	}
-
 	private void forEachCompilationUnit(List<CompilationUnitDeclaration> unitList, SpoonProgress.Process process, Consumer<CompilationUnitDeclaration> consumer) {
 		getEnvironment().getSpoonProgress().start(process);
 		int i = 0;
@@ -470,7 +470,14 @@ public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
 		getEnvironment().getSpoonProgress().end(process);
 	}
 
-	/**
+	
+
+
+
+
+
+
+/**
 	 * Invokes the traversal of the given compilation unit declaration using the given builder as a visitor.
 	 * Overriders of this method must either invoke {@link CompilationUnitDeclaration#traverse(ASTVisitor, CompilationUnitScope)})} )}
 	 * or this method before returning.
@@ -479,10 +486,7 @@ public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
 	 */
 	protected void traverseUnitDeclaration(JDTTreeBuilder builder, CompilationUnitDeclaration unitDeclaration) {
 		unitDeclaration.traverse(builder, unitDeclaration.scope);
-	}
-
-
-	private boolean canProcessCompilationUnit(String unitPath) {
+	}	private boolean canProcessCompilationUnit(String unitPath) {
 		for (final CompilationUnitFilter cuf : compilationUnitFilters) {
 			if (cuf.exclude(unitPath)) {
 				// do not traverse this unit
@@ -490,9 +494,7 @@ public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
 			}
 		}
 		return true;
-	}
-
-	protected void generateProcessedSourceFilesUsingTypes(Filter<CtType<?>> typeFilter) {
+	}	protected void generateProcessedSourceFilesUsingTypes(Filter<CtType<?>> typeFilter) {
 		if (factory.getEnvironment().getDefaultFileGenerator() != null) {
 			factory.getEnvironment().debugMessage("Generating source using types...");
 			ProcessingManager processing = new QueueProcessingManager(factory);
@@ -503,9 +505,7 @@ public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
 				processing.process(factory.getModel().getAllModules());
 			}
 		}
-	}
-
-	protected void generateProcessedSourceFilesUsingCUs() {
+	}	protected void generateProcessedSourceFilesUsingCUs() {
 
 		File outputDirectoryFile = getSourceOutputDirectory();
 
@@ -576,7 +576,10 @@ public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
 		this.environment = environment;
 	}
 
-	/**
+	
+
+
+/**
 	 * report a compilation problem (callback for JDT)
 	 */
 	public void reportProblem(CategorizedProblem pb) {
@@ -623,9 +626,7 @@ public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
 				}
 			}
 		}
-	}
-
-	protected void report(Environment environment, CategorizedProblem problem) {
+	}	protected void report(Environment environment, CategorizedProblem problem) {
 		if (problem == null) {
 			throw new IllegalArgumentException("problem cannot be null");
 		}
@@ -651,17 +652,16 @@ public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
 
 	}
 
-	/**
+	
+
+/**
 	 * returns the list of current problems
 	 */
 	public List<CategorizedProblem> getProblems() {
 		return Collections.unmodifiableList(this.probs);
-	}
-
-	public SpoonFolder getSource() {
+	}	public SpoonFolder getSource() {
 		return sources;
 	}
-
 	public SpoonFolder getTemplates() {
 		return templates;
 	}
@@ -681,6 +681,7 @@ public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
 	}
 
 	@Override
+
 	public void addCompilationUnitFilter(final CompilationUnitFilter filter) {
 		compilationUnitFilters.add(filter);
 	}
