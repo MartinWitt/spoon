@@ -29,26 +29,31 @@ import java.util.List;
  * Main documentation at http://spoon.gforge.inria.fr/pattern.html.
  */
 @Experimental
+
 public class PatternBuilderHelper {
-	/**
+	
+
+/**
 	 * The original type, which contains the AST of pattern model
 	 */
 	private final CtType<?> patternType;
-	/**
+	
+/**
 	 * optional clone of patternType. It is created when AST of CtType has to be modified
 	 * before it can become a model of {@link Pattern}
 	 */
-	private CtType<?> clonedPatternType;
-	/**
+	private CtType<?> clonedPatternType;	/**
 	 * holds the built pattern model
 	 */
-	private List<CtElement> elements = null;
-
-	public PatternBuilderHelper(CtType<?> templateTemplate) {
+	private List<CtElement> elements = null;	public PatternBuilderHelper(CtType<?> templateTemplate) {
 		this.patternType = templateTemplate;
 	}
 
-	/**
+	
+
+
+
+/**
 	 * Returns clone of the patternType.
 	 * The clone is done only once. Later calls returns cached clone.
 	 * @return
@@ -64,7 +69,6 @@ public class PatternBuilderHelper {
 		}
 		return clonedPatternType;
 	}
-
 	/**
 	 * Sets a template model from {@link CtTypeMember} of a template type
 	 * @param typeMemberName the name of the {@link CtTypeMember} of a template type
@@ -111,19 +115,15 @@ public class PatternBuilderHelper {
 	 * Sets a template model from return expression of the method of template type selected by filter
 	 * @param filter the {@link Filter} whose match defines to be used {@link CtExecutable}
 	 */
-	private void setReturnExpressionOfMethod(Filter<CtMethod<?>> filter) {
-		CtMethod<?> method = getOneByFilter(filter);
-		CtBlock<?> body = method.getBody();
-		if (body.getStatements().size() != 1) {
-			throw new SpoonException("The body of " + method.getSignature() + " must contain exactly one statement. But there is:\n" + body.toString());
-		}
-		CtStatement firstStatement = body.getStatements().get(0);
-		if (firstStatement instanceof CtReturn<?> == false) {
-			throw new SpoonException("The body of " + method.getSignature() + " must contain return statement. But there is:\n" + body.toString());
-		}
-		setElements(Collections.singletonList(((CtReturn<?>) firstStatement).getReturnedExpression()));
-	}
+	private void setReturnExpressionOfMethod(Filter<CtMethod<?>> filter) {		CtMethod<?> method = getOneByFilter(filter);		CtBlock<?> body = method.getBody();		if (body.getStatements().size() != 1) {			throw new SpoonException("The body of " + method.getSignature() + " must contain exactly one statement. But there is:\n" + body);
 
+		}		CtStatement firstStatement = body.getStatements().get(0);
+		if (firstStatement instanceof CtReturn<?> == false) {
+			throw new SpoonException("The body of " + method.getSignature() + " must contain return statement. But there is:\n" + body);
+
+		}		setElements(Collections.singletonList(((CtReturn<?>) firstStatement).getReturnedExpression()));
+
+	}
 	private <T extends CtElement> List<T> getByFilter(Filter<T> filter) {
 		List<T> elements = patternType.filterChildren(filter).list();
 		if (elements == null || elements.isEmpty()) {
@@ -139,7 +139,10 @@ public class PatternBuilderHelper {
 		return elements.get(0);
 	}
 
-	/**
+	
+
+
+/**
 	 * @param filter whose matches will be kept in the template. All others will be removed
 	 */
 	public PatternBuilderHelper keepTypeMembers(Filter<? super CtElement> filter) {
