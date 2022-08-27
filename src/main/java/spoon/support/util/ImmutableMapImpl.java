@@ -22,8 +22,8 @@ import java.util.Map;
  * Spoon implementation of {@link ImmutableMap}
  */
 @Internal
-public class ImmutableMapImpl implements ImmutableMap {
 
+public class ImmutableMapImpl implements ImmutableMap {
 	protected final ImmutableMap parent;
 	protected final Map<String, Object> map;
 
@@ -53,6 +53,7 @@ public class ImmutableMapImpl implements ImmutableMap {
 	}
 
 	@Override
+
 	public ImmutableMapImpl checkpoint() {
 		return new ImmutableMapImpl(this, Collections.emptyMap());
 	}
@@ -83,16 +84,15 @@ public class ImmutableMapImpl implements ImmutableMap {
 	}
 
 	@Override
-	public String toString() {
-		StringBuilder sb = new StringBuilder();
+	public String toString() {		StringBuilder sb = new StringBuilder();
 		appendMap(sb, map);
 		if (parent != null) {
 			sb.append("\nparent:\n");
-			sb.append(parent.toString());
-		}
-		return sb.toString();
-	}
+			sb.append(parent);
 
+		}		return sb.toString();
+
+	}
 	private static void appendMap(StringBuilder sb, Map<String, Object> map) {
 		List<String> paramNames = new ArrayList<>(map.keySet());
 		paramNames.sort((a, b) -> a.compareTo(b));
@@ -105,6 +105,7 @@ public class ImmutableMapImpl implements ImmutableMap {
 	}
 
 	@Override
+
 	public Map<String, Object> asMap() {
 		if (parent != null) {
 			Map<String, Object> merged = new HashMap<>();
