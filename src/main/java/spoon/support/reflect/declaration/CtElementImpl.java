@@ -66,15 +66,15 @@ import java.util.Set;
 
 import static spoon.reflect.visitor.CommentHelper.printComment;
 
+
+
+
+
 /**
  * Contains the default implementation of most CtElement methods.
  *
  */
-public abstract class CtElementImpl implements CtElement {
-	private static final long serialVersionUID = 1L;
-	protected static final Logger LOGGER = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
-	public static final String ERROR_MESSAGE_TO_STRING = "Error in printing the node. One parent isn't initialized!";
-	private static final Factory DEFAULT_FACTORY = new FactoryImpl(new DefaultCoreFactory(), new StandardEnvironment());
+public abstract class CtElementImpl implements CtElement {	private static final long serialVersionUID = 1L;	protected static final Logger LOGGER = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());	public static final String ERROR_MESSAGE_TO_STRING = "Error in printing the node. One parent isn't initialized!";	private static final Factory DEFAULT_FACTORY = new FactoryImpl(new DefaultCoreFactory(), new StandardEnvironment());
 
 
 	public static <T> List<T> emptyList() {
@@ -89,12 +89,13 @@ public abstract class CtElementImpl implements CtElement {
 		return list.isEmpty() ? Collections.<T>emptyList() : Collections.unmodifiableList(list);
 	}
 
-	/** this field `factory` must be transient in order to allow proper serialization
+	
+
+
+/** this field `factory` must be transient in order to allow proper serialization
 	 * the factory is restored in all AST nodes in {@link spoon.support.SerializationModelStreamer}
 	 */
-	protected transient Factory factory;
-
-	protected CtElement parent;
+	protected transient Factory factory;	protected CtElement parent;
 
 	@MetamodelPropertyField(role = CtRole.ANNOTATION)
 	List<CtAnnotation<? extends Annotation>> annotations = emptyList();
@@ -104,31 +105,31 @@ public abstract class CtElementImpl implements CtElement {
 
 	@MetamodelPropertyField(role = CtRole.POSITION)
 	SourcePosition position = SourcePosition.NOPOSITION;
-
 	Map<String, Object> metadata;
 
 	public CtElementImpl() {
 	}
 
 	@Override
+
 	public String getShortRepresentation() {
 		return super.toString();
 	}
 
 	@Override
-	public boolean equals(Object o) {
-		if (!(o instanceof CtElementImpl)) {
+	public boolean equals(Object o) {		if (!(o instanceof CtElementImpl)) {
 			return false;
 		}
 		if (this == o) {
 			return true;
 		}
 		boolean ret = EqualsVisitor.equals(this, (CtElement) o);
-		// neat online testing of core Java contract
-		if (ret && !factory.getEnvironment().checksAreSkipped() && this.hashCode() != o.hashCode()) {
-			throw new IllegalStateException("violation of equal/hashcode contract between \n" + this.toString() + "\nand\n" + o.toString() + "\n");
-		}
-		return ret;
+		
+// neat online testing of core Java contract
+		if (ret && !factory.getEnvironment().checksAreSkipped() && this.hashCode() != o.hashCode()) {			throw new IllegalStateException("violation of equal/hashcode contract between \n" + this + "\nand\n" + o + "\n");
+
+		}		return ret;
+
 	}
 
 	@SuppressWarnings("unchecked")
@@ -598,7 +599,9 @@ public abstract class CtElementImpl implements CtElement {
 		}
 	}
 
-	/**
+	
+
+/**
 	 * Replace the statement with a CtComment having the statement as text
 	 */
 	public void comment() {
