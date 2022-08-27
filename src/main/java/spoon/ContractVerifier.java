@@ -67,15 +67,16 @@ import static spoon.testing.utils.Check.assertNotNull;
  * Usage: `new ContractVerifier(pack).verifyAll();`
  */
 @Experimental
-public class ContractVerifier {
 
+public class ContractVerifier {
 	private CtPackage _rootPackage;
 
 	public ContractVerifier(CtPackage rootPackage) {
 		this._rootPackage = rootPackage;
 	}
 
-	/** use at your own risk, not part of the public API */
+	
+/** use at your own risk, not part of the public API */
 	public ContractVerifier() {
 	}
 
@@ -111,7 +112,6 @@ public class ContractVerifier {
 			}
 		}
 	}
-
 	private static void assertTrue(String msg, boolean conditionThatMustHold) {
 		if (!conditionThatMustHold) {
 			throw new AssertionError(msg);
@@ -154,7 +154,8 @@ public class ContractVerifier {
 		throw new AssertionError(msg);
 	}
 
-	/** checks that there is always one parent, corresponding to the scanning order */
+	
+/** checks that there is always one parent, corresponding to the scanning order */
 	public void checkParentContract() {
 		_rootPackage.filterChildren(null).forEach((CtElement elem) -> {
 			// there is always one parent
@@ -184,7 +185,6 @@ public class ContractVerifier {
 
 	}
 
-
 	public void checkBoundAndUnboundTypeReference() {
 		new CtScanner() {
 			@Override
@@ -198,10 +198,11 @@ public class ContractVerifier {
 		}.scan(_rootPackage);
 	}
 
-	/** check that we have all shadow elements, and that they are correctly isShadow */
-	public void checkShadow() {
-		new CtScanner() {
+	
+/** check that we have all shadow elements, and that they are correctly isShadow */
+	public void checkShadow() {		new CtScanner() {
 			@Override
+
 			public void scan(CtElement element) {
 				if (element != null && CtShadowable.class.isAssignableFrom(element.getClass())) {
 					assertFalse(((CtShadowable) element).isShadow());
@@ -210,14 +211,13 @@ public class ContractVerifier {
 			}
 
 			@Override
-			public <T> void visitCtTypeReference(CtTypeReference<T> reference) {
-				assertNotNull(reference);
+			public <T> void visitCtTypeReference(CtTypeReference<T> reference) {				assertNotNull(reference);
 				if (CtTypeReference.NULL_TYPE_NAME.equals(reference.getSimpleName()) || "?".equals(reference.getSimpleName())) {
 					super.visitCtTypeReference(reference);
 					return;
 				}
 				final CtType<T> typeDeclaration = reference.getTypeDeclaration();
-				assertNotNull(reference.toString() + " cannot be found in ", typeDeclaration);
+				assertNotNull(reference + " cannot be found in ", typeDeclaration);
 				assertEquals(reference.getSimpleName(), typeDeclaration.getSimpleName());
 				assertEquals(reference.getQualifiedName(), typeDeclaration.getQualifiedName());
 
@@ -225,20 +225,21 @@ public class ContractVerifier {
 					assertTrue("typeDeclaration must be shadow", typeDeclaration.isShadow());
 				}
 				super.visitCtTypeReference(reference);
+
 			}
 
 			@Override
-			public <T> void visitCtExecutableReference(CtExecutableReference<T> reference) {
-				super.visitCtExecutableReference(reference);
+			public <T> void visitCtExecutableReference(CtExecutableReference<T> reference) {				super.visitCtExecutableReference(reference);
 				assertNotNull(reference);
 				if (isLanguageExecutable(reference)) {
 					return;
 				}
 				final CtExecutable<T> executableDeclaration = reference.getExecutableDeclaration();
-				assertNotNull("cannot find decl for " + reference.toString(), executableDeclaration);
+				assertNotNull("cannot find decl for " + reference, executableDeclaration);
 				assertEquals(reference.getSimpleName(), executableDeclaration.getSimpleName());
 
-				// when a generic type is used in a parameter and return type, the shadow type doesn't have these information.
+				
+// when a generic type is used in a parameter and return type, the shadow type doesn't have these information.
 				for (int i = 0; i < reference.getParameters().size(); i++) {
 					//TODO assertions which are checking lambdas. Till then ignore lambdas.
 					if (executableDeclaration instanceof CtLambda) {
@@ -263,18 +264,18 @@ public class ContractVerifier {
 						) {
 					assertEquals(reference.getSignature(), executableDeclaration.getSignature());
 				}
-
 				if (reference.getDeclaration() == null && CtShadowable.class.isAssignableFrom(executableDeclaration.getClass())) {
-					assertTrue("execDecl at " + reference.toString() + " must be shadow ", ((CtShadowable) executableDeclaration).isShadow());
+					assertTrue("execDecl at " + reference + " must be shadow ", ((CtShadowable) executableDeclaration).isShadow());
+
 				}
 
-			}
 
-			private <T> boolean isLanguageExecutable(CtExecutableReference<T> reference) {
+			}			private <T> boolean isLanguageExecutable(CtExecutableReference<T> reference) {
 				return "values".equals(reference.getSimpleName());
 			}
 
 			@Override
+
 			public <T> void visitCtFieldReference(CtFieldReference<T> reference) {
 				assertNotNull(reference);
 				if (isLanguageField(reference) || isDeclaredInSuperClass(reference)) {
@@ -291,7 +292,6 @@ public class ContractVerifier {
 				}
 				super.visitCtFieldReference(reference);
 			}
-
 			private <T> boolean isLanguageField(CtFieldReference<T> reference) {
 				return "class".equals(reference.getSimpleName()) || "length".equals(reference.getSimpleName());
 			}
@@ -300,6 +300,7 @@ public class ContractVerifier {
 				final CtType<?> typeDeclaration = reference.getDeclaringType().getTypeDeclaration();
 				return typeDeclaration != null && typeDeclaration.getField(reference.getSimpleName()) == null;
 			}
+
 		}.visitCtPackage(_rootPackage);
 	}
 
@@ -395,12 +396,12 @@ public class ContractVerifier {
 	}
 
 	/** checks that all assignments are aither a CtFieldWrite, a CtVariableWrite or a CtArrayWrite */
-	public void checkAssignmentContracts() {
-		for (CtAssignment assign : _rootPackage.getElements(new TypeFilter<>(CtAssignment.class))) {
+	public void checkAssignmentContracts() {		for (CtAssignment assign : _rootPackage.getElements(new TypeFilter<>(CtAssignment.class))) {
 			CtExpression assigned = assign.getAssigned();
 			if (!(assigned instanceof CtFieldWrite
 					|| assigned instanceof CtVariableWrite || assigned instanceof CtArrayWrite)) {
-				throw new AssertionError("AssignmentContract error:" + assign.getPosition() + "\n" + assign.toString() + "\nAssigned is " + assigned.getClass());
+				throw new AssertionError("AssignmentContract error:" + assign.getPosition() + "\n" + assign + "\nAssigned is " + assigned.getClass());
+
 			}
 		}
 	}
@@ -450,40 +451,39 @@ public class ContractVerifier {
 		assertEquals("All parents have to be consistent", 0, inconsistentParents.size());
 	}
 
-	/**
+	
+
+/**
 	 * contract: each element is used only once in the model
 	 */
-	public void checkModelIsTree() {
-		Exception dummyException = new Exception("STACK");
-		PrinterHelper problems = new PrinterHelper(_rootPackage.getFactory().getEnvironment());
-		Map<CtElement, Exception> allElements = new IdentityHashMap<>();
+	public void checkModelIsTree() {		Exception dummyException = new Exception("STACK");		PrinterHelper problems = new PrinterHelper(_rootPackage.getFactory().getEnvironment());		Map<CtElement, Exception> allElements = new IdentityHashMap<>();
 		_rootPackage.filterChildren(null).forEach((CtElement ele) -> {
-			//uncomment this line to get stacktrace of real problem. The dummyException is used to avoid OutOfMemoryException
+			
+
+//uncomment this line to get stacktrace of real problem. The dummyException is used to avoid OutOfMemoryException
 //			Exception secondStack = new Exception("STACK");
-			Exception secondStack = dummyException;
-			Exception firstStack = allElements.put(ele, secondStack);
-			if (firstStack != null) {
+			Exception secondStack = dummyException;			Exception firstStack = allElements.put(ele, secondStack);			if (firstStack != null) {
 				if (firstStack == dummyException) {
-					fail("The Spoon model is not a tree. The " + ele.getClass().getSimpleName() + ":" + ele.toString() + " is shared");
+					fail("The Spoon model is not a tree. The " + ele.getClass().getSimpleName() + ":" + ele + " is shared");
+
 				}
-				//the element ele was already visited. It means it used on more places
+				
+//the element ele was already visited. It means it used on more places
 				//report the stacktrace of first and second usage, so that place can be found easily
 				problems.write("The element " + ele.getClass().getSimpleName()).writeln()
 						.incTab()
 						.write(ele.toString()).writeln()
 						.write("Is linked by these stacktraces").writeln()
 						.write("1) " + getStackTrace(firstStack)).writeln()
-						.write("2) " + getStackTrace(secondStack)).writeln()
-						.decTab();
+						.write("2) " + getStackTrace(secondStack)).writeln()						.decTab();
 			}
 		});
-
 		String report = problems.toString();
 		if (!report.isEmpty()) {
 			fail(report);
 		}
-	}
 
+	}
 	private String getStackTrace(Exception e) {
 		StringWriter sw = new StringWriter();
 		e.printStackTrace(new PrintWriter(sw));
@@ -503,7 +503,14 @@ public class ContractVerifier {
 		});
 	}
 
-	/**
+	
+
+
+
+
+
+
+/**
 	 * Asserts that all siblings and children of sp are well ordered
 	 * @param sourceFragment
 	 * @param minOffset TODO
@@ -523,9 +530,7 @@ public class ContractVerifier {
 		}
 		assertTrue("lastFragment.end(" + pos + ") <= max(" + maxOffset + ")", pos <= maxOffset);
 		return nr;
-	}
-
-	/** checks that for all elements, the path can be obtained, parsed, and give the same element when evaluated */
+	}	/** checks that for all elements, the path can be obtained, parsed, and give the same element when evaluated */
 	public void checkElementToPathToElementEquivalence() {
 		_rootPackage.getPackage("spoon").getElements(e -> true).parallelStream().forEach(element -> {
 			CtPath path = element.getPath();
@@ -545,9 +550,7 @@ public class ContractVerifier {
 				throw new AssertionError("Path " + pathStr + " detection failed on " + element.getClass().getSimpleName() + ": " + element, e);
 			}
 		});
-	}
-
-	/** contract: element is contained in attribute of element's parent */
+	}	/** contract: element is contained in attribute of element's parent */
 	public void checkElementIsContainedInAttributeOfItsParent() {
 		_rootPackage.accept(new CtScanner() {
 			@Override
@@ -577,9 +580,7 @@ public class ContractVerifier {
 				super.scan(role, element);
 			}
 		});
-	}
-
-	public void checkGenericContracts() {
+	}	public void checkGenericContracts() {
 		checkParentContract();
 
 		// assignments
