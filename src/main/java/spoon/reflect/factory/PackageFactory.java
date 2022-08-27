@@ -20,13 +20,19 @@ import spoon.reflect.declaration.CtType;
 import spoon.reflect.reference.CtPackageReference;
 
 
+
+
+
 /**
  * The {@link CtPackage} sub-factory.
  */
-public class PackageFactory extends SubFactory {
-	private static final long serialVersionUID = 1L;
+public class PackageFactory extends SubFactory {	private static final long serialVersionUID = 1L;
 
-	/**
+	
+
+
+
+/**
 	 * Creates a new package sub-factory.
 	 *
 	 * @param factory
@@ -34,9 +40,7 @@ public class PackageFactory extends SubFactory {
 	 */
 	public PackageFactory(Factory factory) {
 		super(factory);
-	}
-
-	/**
+	}	/**
 	 * Creates a reference to an existing package.
 	 * The simple name of the reference will be the FQN of the given package
 	 */
@@ -47,7 +51,11 @@ public class PackageFactory extends SubFactory {
 		return createReference(pack.getQualifiedName());
 	}
 
-	/**
+	
+
+
+
+/**
 	 * Creates a reference to a package by using its Java runtime
 	 * representation. The simple name of the reference will be the FQN of the given package
 	 *
@@ -57,9 +65,7 @@ public class PackageFactory extends SubFactory {
 	 */
 	public CtPackageReference createReference(Package pack) {
 		return createReference(pack.getName());
-	}
-
-	/**
+	}	/**
 	 * Returns a reference on the top level package.
 	 */
 	public CtPackageReference topLevel() {
@@ -77,7 +83,6 @@ public class PackageFactory extends SubFactory {
 		ref.setSimpleName(name);
 		return ref;
 	}
-
 	/**
 	 * Creates a package declaration of a package.
 	 *
@@ -89,7 +94,11 @@ public class PackageFactory extends SubFactory {
 		return pd;
 	}
 
-	/**
+	
+
+
+
+/**
 	 * Creates a new package (see also {@link #getOrCreate(String)}).
 	 *
 	 * @param parent
@@ -98,11 +107,9 @@ public class PackageFactory extends SubFactory {
 	 * 		the package's simple name (no dots)
 	 * @return the newly created package
 	 */
-	public CtPackage create(CtPackage parent, String simpleName) {
-		if (parent == null) {
+	public CtPackage create(CtPackage parent, String simpleName) {		if (parent == null) {
 			return getOrCreate(simpleName);
-		} else {
-			return getOrCreate(parent.toString() + CtPackage.PACKAGE_SEPARATOR + simpleName);
+		} else {			return getOrCreate(parent + CtPackage.PACKAGE_SEPARATOR + simpleName);
 		}
 	}
 
@@ -117,7 +124,9 @@ public class PackageFactory extends SubFactory {
 		return this.getOrCreate(qualifiedName, factory.getModel().getUnnamedModule());
 	}
 
-	/**
+	
+
+/**
 	 * Gets or creates a package and make its parent the given module
 	 *
 	 * @param qualifiedName
@@ -145,9 +154,7 @@ public class PackageFactory extends SubFactory {
 		}
 
 		return last;
-	}
-
-	/**
+	}	/**
 	 * Gets a package.
 	 *
 	 * @param qualifiedName
@@ -200,9 +207,7 @@ public class PackageFactory extends SubFactory {
 		// Return a non synthetic package but if *no* package had any types we return the last one.
 		// This ensures that you can also retrieve empty packages with this API
 		return packageWithTypes != null ? packageWithTypes : lastNonNullPackage;
-	}
-
-	/**
+	}	/**
 	 * @param qualifiedName Qualified name of a package.
 	 * @param ctModule A module in which to search for the package.
 	 * @return The package if found in this module, otherwise null.
@@ -227,7 +232,6 @@ public class PackageFactory extends SubFactory {
 
 		return current.getPackage(qualifiedName.substring(index));
 	}
-
 	/**
 	 * Gets the list of all created packages. It includes all the top-level
 	 * packages and their sub-packages.
@@ -235,15 +239,12 @@ public class PackageFactory extends SubFactory {
 	public Collection<CtPackage> getAll() {
 		return factory.getModel().getAllPackages();
 	}
-
 	/**
 	 * Return the unnamed top-level package.
 	 */
 	public CtPackage getRootPackage() {
 		return factory.getModel().getRootPackage();
-	}
-
-	private List<CtPackage> getSubPackageList(CtPackage pack) {
+	}	private List<CtPackage> getSubPackageList(CtPackage pack) {
 		List<CtPackage> packs = new ArrayList<>();
 		packs.add(pack);
 		for (CtPackage p : pack.getPackages()) {
@@ -251,6 +252,7 @@ public class PackageFactory extends SubFactory {
 		}
 		return packs;
 	}
+
 
 }
 
