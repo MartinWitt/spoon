@@ -18,15 +18,18 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+
+
+
 /**
  * This class defines a helper for manipulating resources.
  */
-public abstract class SpoonResourceHelper {
-
-	private SpoonResourceHelper() {
+public abstract class SpoonResourceHelper {	private SpoonResourceHelper() {
 	}
 
-	/**
+	
+
+/**
 	 * Tells if the given file is an archive file.
 	 */
 	public static boolean isArchive(File f) {
@@ -40,7 +43,8 @@ public abstract class SpoonResourceHelper {
 		return f.isFile() && !isArchive(f);
 	}
 
-	/**
+	
+/**
 	 * Creates the list of {@link SpoonResource} corresponding to the given
 	 * paths (files, folders, archives).
 	 */
@@ -52,7 +56,6 @@ public abstract class SpoonResourceHelper {
 		}
 		return files;
 	}
-
 	/**
 	 * Creates the {@link SpoonFile} corresponding to the given file.
 	 */
@@ -77,11 +80,8 @@ public abstract class SpoonResourceHelper {
 	/**
 	 * Creates the {@link SpoonFolder} corresponding to the given file.
 	 */
-	public static SpoonFolder createFolder(File f) throws FileNotFoundException {
-		if (!f.exists()) {
-			throw new FileNotFoundException(f.toString() + " does not exist");
-		}
-		try {
+	public static SpoonFolder createFolder(File f) throws FileNotFoundException {		if (!f.exists()) {			throw new FileNotFoundException(f + " does not exist");
+		}		try {
 			if (f.isDirectory()) {
 				return new FileSystemFolder(f);
 			}
@@ -93,6 +93,8 @@ public abstract class SpoonResourceHelper {
 		}
 
 		return null;
+
 	}
+
 
 }
