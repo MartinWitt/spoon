@@ -435,7 +435,7 @@ public class ElementPrinterHelper {
 			if (comment.getCommentType() == CtComment.CommentType.FILE) {
 				continue;
 			}
-			if (comment.getPosition().isValidPosition() == false || element.getPosition().isValidPosition() == false) {
+			if (!comment.getPosition().isValidPosition()) {
 				if (offset == CommentOffset.BEFORE) {
 					commentsToPrint.add(comment);
 				}
@@ -606,6 +606,6 @@ public class ElementPrinterHelper {
 		/**
 		 * Print explicit type arguments, but also print a diamond operator if implicit type arguments were used.
 		 */
-		ALSO_PRINT_DIAMOND_OPERATOR
+		ALSO_PRINT_DIAMOND_OPERATOR;
 	}
 }
