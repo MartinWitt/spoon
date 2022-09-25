@@ -406,7 +406,7 @@ public class MetamodelProperty {
 		CtTypeReference<?> itemValueType;
 		if (valueContainerType == ContainerKind.MAP) {
 			if (!String.class.getName().equals(valueType.getActualTypeArguments().get(0).getQualifiedName())) {
-				throw new SpoonException("Unexpected container of type: " + valueType.toString());
+				throw new SpoonException("Unexpected container of type: " + valueType);
 			}
 			itemValueType = valueType.getActualTypeArguments().get(1);
 		} else {
@@ -425,7 +425,7 @@ public class MetamodelProperty {
 	private enum MatchLevel {
 		SUBTYPE,
 		ERASED_EQUALS,
-		EQUALS
+		EQUALS;
 	}
 
 	/**
