@@ -406,7 +406,7 @@ public class MetamodelProperty {
 		CtTypeReference<?> itemValueType;
 		if (valueContainerType == ContainerKind.MAP) {
 			if (!String.class.getName().equals(valueType.getActualTypeArguments().get(0).getQualifiedName())) {
-				throw new SpoonException("Unexpected container of type: " + valueType.toString());
+				throw new SpoonException("Unexpected container of type: " + valueType );
 			}
 			itemValueType = valueType.getActualTypeArguments().get(1);
 		} else {
@@ -425,7 +425,7 @@ public class MetamodelProperty {
 	private enum MatchLevel {
 		SUBTYPE,
 		ERASED_EQUALS,
-		EQUALS
+		EQUALS;
 	}
 
 	/**
@@ -604,10 +604,10 @@ public class MetamodelProperty {
 					try {
 						return (U) rtMethod.invoke(element);
 					} catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
-						throw new SpoonException("Invocation of getter on " + toString() + " failed", e);
+						throw new SpoonException("Invocation of getter on " +   + " failed", e);
 					}
 				}
-				throw new SpoonException("Cannot invoke getter on " + toString());
+				throw new SpoonException("Cannot invoke getter on " +  );
 			}
 		}
 		return getRoleHandler().getValue(element);
@@ -626,11 +626,11 @@ public class MetamodelProperty {
 					try {
 						rtMethod.invoke(element, value);
 					} catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException e) {
-						throw new SpoonException("Invocation of setter on " + toString() + " failed", e);
+						throw new SpoonException("Invocation of setter on " +   + " failed", e);
 					}
 					return;
 				}
-				throw new SpoonException("Cannot invoke setter on " + toString());
+				throw new SpoonException("Cannot invoke setter on " +  );
 			}
 		}
 		getRoleHandler().setValue(element, value);
