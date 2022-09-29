@@ -196,7 +196,7 @@ jobs:
       with:
         distribution: 'temurin'
         java-version: '19'
-    - run: mvn test && exit 78 # exit 78 means that test was neutral
+    - run: mvn test
   early-access-jdk:
     runs-on: ubuntu-latest
     env:
@@ -209,4 +209,4 @@ jobs:
         distribution: 'temurin'
         java-version: '20-ea'
         check-latest: true
-    - run: mvn test && exit 78 # exit 78 means that test was neutral
+    - run: mvn test
