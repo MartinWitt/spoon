@@ -345,6 +345,7 @@
               <buildArgs>
                 <arg>--trace-object-instantiation=spoon.test.TestExecutionLogger</arg>
                 <arg>--initialize-at-build-time=spoon.test.TemporaryDirectoryExecutionListener,spoon.test.TestExecutionLogger</arg>
+                <arg>--trace-class-initialization=org.junit.jupiter.api.condition.JRE</arg>
               </buildArgs>
             </configuration>
           </plugin>
