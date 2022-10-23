@@ -304,7 +304,7 @@
           <plugin>
             <groupId>org.graalvm.buildtools</groupId>
             <artifactId>native-maven-plugin</artifactId>
-            <version>${native.maven.plugin.version}</version>
+            <version>0.9.16</version>
             <extensions>true</extensions>
             <!-- end::native-plugin-extensions[] -->
             <executions>
