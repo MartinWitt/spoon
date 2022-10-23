@@ -335,7 +335,7 @@
               <imageName>${imageName}</imageName>
               <fallback>false</fallback>
               <buildArgs>
-                <arg>--trace-class-initialization=spoon.test.TestExecutionLogger</arg>
+                <arg>--trace-object-instantiation=spoon.test.TestExecutionLogger</arg>
                 <arg>--initialize-at-build-time=spoon.test.TemporaryDirectoryExecutionListener</arg>
                 <arg>--initialize-at-run-time=spoon.test.TestExecutionLogger</arg>
               </buildArgs>
