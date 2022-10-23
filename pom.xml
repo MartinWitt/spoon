@@ -42,6 +42,8 @@
         **/support/gui/*
     </sonar.coverage.exclusions>
     <checkstyle.config.location>checkstyle.xml</checkstyle.config.location>
+    <junit.platform.native.version>0.9.17-SNAPSHOT</junit.platform.native.version>
+    <imageName>spoon-core</imageName>
   </properties>
 
   <dependencies>
@@ -288,4 +290,47 @@
 
     </plugins>
   </build>
+  <profiles>
+    <profile>
+      <id>native</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>3.0.0-M5</version>
+          </plugin>
+          <!-- tag::native-plugin-extensions[] -->
+          <plugin>
+            <groupId>org.graalvm.buildtools</groupId>
+            <artifactId>native-maven-plugin</artifactId>
+            <version>${native.maven.plugin.version}</version>
+            <extensions>true</extensions>
+            <!-- end::native-plugin-extensions[] -->
+            <executions>
+              <execution>
+                <id>test-native</id>
+                <goals>
+                  <goal>test</goal>
+                </goals>
+                <phase>test</phase>
+              </execution>
+              <execution>
+                <id>build-native</id>
+                <goals>
+                  <goal>compile-no-fork</goal>
+                </goals>
+                <phase>package</phase>
+              </execution>
+            </executions>
+            <configuration>
+              <skip>false</skip>
+              <imageName>${imageName}</imageName>
+              <fallback>false</fallback>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
 </project>
