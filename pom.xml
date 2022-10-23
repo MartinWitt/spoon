@@ -302,6 +302,7 @@
             <configuration>
               <properties>
                 <configurationParameters>
+                  junit.platform.execution.listeners.deactivate=spoon.test.TestExecutionLogger
                 </configurationParameters>
               </properties>
             </configuration>
