@@ -335,6 +335,8 @@
               <fallback>false</fallback>
               <buildArgs>
                 <arg>--initialize-at-build-time=spoon.test.TemporaryDirectoryExecutionListener,spoon.test.TestExecutionLogger,uk.org.lidalia.slf4jext.Level</arg>
+                <arg>--initialize-at-run-time=org.slf4j.LoggerFactory</arg>
+                <arg>-H:+ReportExceptionStackTraces</arg>
               </buildArgs>
             </configuration>
           </plugin>
