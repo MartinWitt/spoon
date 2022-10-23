@@ -335,10 +335,9 @@
               <imageName>${imageName}</imageName>
               <fallback>false</fallback>
               <buildArgs>
-                <arg>--initialize-at-build-time=spoon.test.TemporaryDirectoryExecutionListener,uk.org.lidalia.slf4jext.Level</arg>
+                <arg>--trace-class-initialization=spoon.test.TestExecutionLogger</arg>
+                <arg>--initialize-at-build-time=spoon.test.TemporaryDirectoryExecutionListener</arg>
                 <arg>--initialize-at-run-time=spoon.test.TestExecutionLogger</arg>
-                <arg>--trace-class-initialization=org.slf4j.LoggerFactory</arg>
-                <arg>-H:+ReportExceptionStackTraces</arg>
               </buildArgs>
             </configuration>
           </plugin>
