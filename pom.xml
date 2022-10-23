@@ -334,7 +334,7 @@
               <imageName>${imageName}</imageName>
               <fallback>false</fallback>
               <buildArgs>
-                <arg>--initialize-at-build-time=spoon.test.TemporaryDirectoryExecutionListener,spoon.test.TestExecutionLogger</arg>
+                <arg>--initialize-at-build-time=spoon.test.TemporaryDirectoryExecutionListener,spoon.test.TestExecutionLogger,uk.org.lidalia.slf4jext.Level</arg>
               </buildArgs>
             </configuration>
           </plugin>
