@@ -320,7 +320,7 @@
             <groupId>org.graalvm.buildtools</groupId>
             <artifactId>native-maven-plugin</artifactId>
             <version>0.9.16</version>
-            <extensions>true</extensions>
+            <extensions>false</extensions>
             <!-- end::native-plugin-extensions[] -->
             <executions>
               <execution>
