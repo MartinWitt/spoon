@@ -334,7 +334,7 @@
               <imageName>${imageName}</imageName>
               <fallback>false</fallback>
               <buildArgs>
-                <arg>--initialize-at-build-time=spoon.test.TemporaryDirectoryExecutionListener</arg>
+                <arg>--initialize-at-build-time=spoon.test.TemporaryDirectoryExecutionListener,spoon.test.TestExecutionLogger</arg>
               </buildArgs>
             </configuration>
           </plugin>
