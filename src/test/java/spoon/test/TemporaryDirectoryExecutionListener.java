@@ -17,6 +17,7 @@
 package spoon.test;
 
 import org.apache.commons.io.FileUtils;
+import org.junit.jupiter.api.condition.DisabledInNativeImage;
 import org.junit.platform.launcher.TestExecutionListener;
 import org.junit.platform.launcher.TestIdentifier;
 import org.kohsuke.MetaInfServices;
@@ -31,6 +32,7 @@ import java.nio.file.Path;
  * Junit's {@link org.junit.jupiter.api.io.TempDir} but handles file locking a bit more leniently.
  */
 @MetaInfServices(TestExecutionListener.class)
+@DisabledInNativeImage
 public class TemporaryDirectoryExecutionListener implements TestExecutionListener {
 
 	public static final Path TEMPDIR = Path.of("spooned");
