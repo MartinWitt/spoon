@@ -1,7 +1,6 @@
 package spoon.test;
 
 import java.io.IOException;
-import java.lang.invoke.MethodHandles;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardOpenOption;
@@ -14,8 +13,6 @@ import org.junit.platform.engine.support.descriptor.MethodSource;
 import org.junit.platform.launcher.TestExecutionListener;
 import org.junit.platform.launcher.TestIdentifier;
 import org.kohsuke.MetaInfServices;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 /**
  * This class is used to log the execution of tests with their execution time.
@@ -28,7 +25,6 @@ import org.slf4j.LoggerFactory;
 public class TestExecutionLogger implements TestExecutionListener {
 
 	private static final String TEST_RESULTS_FILE_NAME = "testResults.spoon";
-	private static final Logger LOGGER = LoggerFactory.getLogger(MethodHandles.lookup().lookupClass());
 	private static Map<TestIdentifier, LocalDateTime> timers = new HashMap<>();
 	@Override
 	public void executionFinished(TestIdentifier testIdentifier,
@@ -44,7 +40,7 @@ public class TestExecutionLogger implements TestExecutionListener {
 				Files.writeString(Path.of(TEST_RESULTS_FILE_NAME), result, StandardOpenOption.APPEND,
 						StandardOpenOption.CREATE);
 			} catch (IOException e) {
-				LOGGER.error("Error writing to file", e);
+				System.err.println("Error writing to file\n" + e);
 			}
 		}
 	}
@@ -83,7 +79,7 @@ public class TestExecutionLogger implements TestExecutionListener {
 			try {
 				Files.writeString(Path.of(TEST_RESULTS_FILE_NAME), result, StandardOpenOption.APPEND, StandardOpenOption.CREATE);
 			} catch (IOException e) {
-				LOGGER.error("Error writing to file", e);
+				System.err.println("Error writing to file\n"+e);
 			}
 		}
 	}
