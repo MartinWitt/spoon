@@ -14,5 +14,5 @@ jobs:
       - name : run infer action
         uses: docker://ghcr.io/martinwitt/infer-train:master
         with:
-            build-command: "mvna compile"
+            build-command: "mvn compile"
             use-annotations: "true"
