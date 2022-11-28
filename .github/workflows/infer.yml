@@ -1,0 +1,18 @@
+name: infer
+on:
+  push:
+    branches:
+      - master
+
+run-infer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+        with:
+            fetch-depth: 0
+      - name : run infer action
+        uses: docker://ghcr.io/martinwitt/infer-train:master
+        with:
+            build-command: "mvn compile"
+            use-annotations: "true"
