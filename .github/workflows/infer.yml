@@ -12,7 +12,7 @@ jobs:
         with:
             fetch-depth: 0
       - name : run infer action
-        uses: docker://ghcr.io/martinwitt/infer-train:sha256-85c919acea1c8b7fe442da4356355af18c9a281fee4b378fb4177b10c9d9ef2a.sig
+        uses: docker://ghcr.io/martinwitt/infer-train:master
         with:
             build-command: "mvna compile"
             use-annotations: "true"
