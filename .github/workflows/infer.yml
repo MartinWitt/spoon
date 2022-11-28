@@ -16,3 +16,4 @@ jobs:
         with:
             build-command: "mvn compile"
             use-annotations: "false"
+            
