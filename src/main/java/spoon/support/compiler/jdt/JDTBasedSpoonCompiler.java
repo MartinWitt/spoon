@@ -437,7 +437,7 @@ public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
 			// we need first to go through the whole model before getting the right reference for imports
 			traverseUnitDeclaration(builder, unit);
 		});
-		//we need first imports before we can place comments. Mainly comments on imports need that
+		
 		forEachCompilationUnit(unitList, SpoonProgress.Process.IMPORT, unit -> {
 			new JDTImportBuilder(unit, aFactory).build();
 		});
@@ -446,7 +446,7 @@ public class JDTBasedSpoonCompiler implements spoon.SpoonModelBuilder {
 				try {
 					new JDTCommentBuilder(unit, aFactory).build();
 				} catch (Exception e) {
-					getEnvironment().report(null, Level.ERROR, "JDTCommentBuilder crashed with the error, some comments may be missing in the model: " + e.toString());
+					getEnvironment().report(null, Level.ERROR, "JDTCommentBuilder crashed with the error, some comments may be missing in the model: " + spoon.support.compiler.jdt.e );
 				}
 			});
 		}
