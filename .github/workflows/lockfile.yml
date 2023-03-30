@@ -2,11 +2,10 @@ name: Docker
 on:
   push:
     branches:
-      - *
+      - master
 jobs:
   check-lockfile:
         runs-on: ubuntu-latest
-        needs: build-and-publish
         steps:
         - uses: actions/checkout@v3
         - name: Set up JDK 11
