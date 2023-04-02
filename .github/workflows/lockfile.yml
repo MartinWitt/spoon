@@ -12,6 +12,10 @@ jobs:
           with:
             java-version: '11'
             distribution: 'temurin'
+        - name: print GITHUB_BASE_REF and GITHUB_HEAD_REF
+          run: |
+            echo $GITHUB_BASE_REF
+            echo $GITHUB_HEAD_REF
         - name: run maven-lockfile
           uses: chains-project/maven-lockfile@v1.0.7
           with:
