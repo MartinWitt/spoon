@@ -16,6 +16,7 @@ jobs:
           run: |
             echo $GITHUB_BASE_REF
             echo $GITHUB_HEAD_REF
+            echo $GITHUB_REF
         - name: run maven-lockfile
           uses: chains-project/maven-lockfile@v1.0.7
           with:
