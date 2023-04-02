@@ -37,6 +37,8 @@
       </license>
   </licenses>
 
+	
+	
   <properties>
     <sonar.coverage.exclusions>
         **/support/gui/*
