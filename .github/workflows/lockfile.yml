@@ -13,7 +13,7 @@ jobs:
             java-version: '11'
             distribution: 'temurin'
         - name: run maven-lockfile
-          uses: chains-project/maven-lockfile@31025447a318e633f841ee5c73bc30206f8abedc
+          uses: chains-project/maven-lockfile@v1.0.6
           with:
             github-token: ${{ secrets.GITHUB_TOKEN }}
         - name: commit lockfile if changed
