@@ -14,7 +14,7 @@ jobs:
                 java-version: '17'
                 maven-version: '3.8.1'
                 checkout-fetch-depth: 0
-          - name: mvn io.github.chains-project:maven-lockfile:1.0.12:generate
-            run: mvn io.github.chains-project:maven-lockfile:1.0.12:generate
+          - name: mvn io.github.chains-project:maven-lockfile:1.0.11:generate
+            run: mvn io.github.chains-project:maven-lockfile:1.0.11:generate
           - name: ls
             run: ls
