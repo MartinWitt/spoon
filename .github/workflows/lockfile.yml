@@ -38,6 +38,8 @@ jobs:
             action: "validate"
             JSON_INPUTS: ${{ toJSON(inputs) }} 
             GITHUB_TOKEN: ${{ inputs.github-token }}
+        - name: ls
+          run: ls
         - name: Commit lockfile
           if: inputs.commit-lockfile == 'true' && steps.changed-files.outputs.any_changed == 'true'
           uses: EndBug/add-and-commit@v9
