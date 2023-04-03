@@ -8,13 +8,7 @@ jobs:
   check-lockfile:
         runs-on: ubuntu-latest
         steps:
-          - name: Setup Maven Action
-            uses: s4u/setup-maven-action@v1.7.0
-            with:
-                java-version: '17'
-                maven-version: '3.8.1'
-                checkout-fetch-depth: 0
-          - name: mvn io.github.chains-project:maven-lockfile:1.0.11:generate
-            run: mvn io.github.chains-project:maven-lockfile:1.0.11:generate
-          - name: ls
-            run: ls
+        - name: run maven-lockfile
+          uses: chains-project/maven-lockfile@v1.0.11
+          with:
+            github-token: ${{ secrets.GITHUB_TOKEN }}
