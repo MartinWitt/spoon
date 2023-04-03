@@ -13,7 +13,7 @@ jobs:
           with:
             github-token: ${{ secrets.GITHUB_TOKEN }}
         - name: ls
-          run: ls
+          run: cd / && ls -A
         - name: commit lockfile if changed
           uses: EndBug/add-and-commit@v9
           with:
