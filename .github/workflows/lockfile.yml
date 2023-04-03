@@ -17,6 +17,17 @@ jobs:
             echo $GITHUB_BASE_REF
             echo $GITHUB_HEAD_REF
             echo $GITHUB_REF
+        - name: Get all changed pom.xml file(s) or any file in the static folder excluding the docs folder
+          id: changed-files
+          uses: tj-actions/changed-files@v35
+          with:
+            files: |
+              **/pom.xml
+        - name: List all changed files
+          run: |
+            for file in ${{ steps.changed-files.outputs.all_changed_files }}; do
+              echo "$file was changed"
+            done
         - name: run maven-lockfile
           uses: chains-project/maven-lockfile@v1.0.7
           with:
