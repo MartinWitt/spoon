@@ -3,12 +3,13 @@ on:
   pull_request:
 
 
-
 jobs:
   check-lockfile:
       runs-on: ubuntu-latest
+
       steps:
         - name: lockfile
           uses: chains-project/maven-lockfile@v1.0.15
           with:
             github-token: ${{ secrets.GITHUB_TOKEN }}
+            POM-CHANGED: true
