@@ -9,6 +9,6 @@ jobs:
       runs-on: ubuntu-latest
       steps:
         - name: lockfile
-          uses: chains-project/maven-lockfile@656a873271922e45a6935609940eacd97d692e01
+          uses: chains-project/maven-lockfile@01f0942c6c5209615c1d0582997f7485481b41d7
           with:
             GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
