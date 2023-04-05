@@ -10,3 +10,5 @@ jobs:
           uses: chains-project/maven-lockfile@v1.0.17
           with:
             github-token: ${{ secrets.GITHUB_TOKEN }}
+        - name: ls
+          run: ls
