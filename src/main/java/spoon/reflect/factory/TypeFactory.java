@@ -558,20 +558,16 @@ public class TypeFactory extends SubFactory {
 		if (aType == null) {
 			final CtType<T> shadowClass = (CtType<T>) this.shadowCache.get(cl);
 			if (shadowClass == null) {
-				CtType<T> newShadowClass;
+				CtType<T> newShadowClass = getShadowFactory().Core().createClass();
+				newShadowClass.setSimpleName(cl.getSimpleName());
+				newShadowClass.setShadow(true);
+				getShadowFactory().Package()
+							.getOrCreate(cl.getPackage().getName())
+							.addType(newShadowClass);
 				try {
 					newShadowClass = new JavaReflectionTreeBuilder(getShadowFactory()).scan((Class<T>) cl);
-					if (newShadowClass == null) {
-						System.out.println("null shadow class for " + cl);
-					}
 				} catch (Throwable e) {
 					Launcher.LOGGER.warn("cannot create shadow class: {}", cl.getName(), e);
-
-					newShadowClass = getShadowFactory().Core().createClass();
-					newShadowClass.setSimpleName(cl.getSimpleName());
-					newShadowClass.setShadow(true);
-					getShadowFactory().Package().getOrCreate(cl.getPackage().getName())
-							.addType(newShadowClass);
 				}
 				newShadowClass.setFactory(factory);
 				newShadowClass.accept(new CtScanner() {
